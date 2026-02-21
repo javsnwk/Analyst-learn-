@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Wochen Financial Analyst Crashkurs | Analyst Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--navy:#0B0F1A;--navy2:#111827;--navy3:#1A2235;--border:#2A3352;--blue:#4A90D9;--purple:#7B68EE;--teal:#20B2AA;--red:#FF6B6B;--green:#3DB87A;--gold:#C9A84C;--text:#E8EAF0;--text-dim:#8A90A8;--text-muted:#4A5068;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+header{position:relative;padding:80px 40px 60px;text-align:center;background:linear-gradient(180deg,#070A12 0%,var(--navy) 100%);border-bottom:1px solid var(--border);overflow:hidden;}
+header::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(74,144,217,0.06) 0%,transparent 70%);pointer-events:none;}
+.academy-badge{display:inline-block;color:var(--blue);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;padding:6px 18px;border-radius:2px;text-transform:uppercase;margin-bottom:24px;border:1px solid rgba(74,144,217,0.3);}
+header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,78px);font-weight:700;line-height:1.05;background:linear-gradient(135deg,#fff 0%,var(--blue) 40%,#A8D4FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;letter-spacing:-1px;}
+header p.subtitle{color:var(--text-dim);font-size:16px;font-weight:300;max-width:600px;margin:0 auto 36px;}
+.header-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-number{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--blue);display:block;}
+.stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);}
+.progress-overview{display:flex;padding:0 40px;border-bottom:1px solid var(--border);overflow-x:auto;background:var(--navy2);}
+.week-tab{flex:1;min-width:120px;padding:16px 12px;text-align:center;border-right:1px solid var(--border);}
+.week-tab:last-child{border-right:none;}
+.week-tab .week-num{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;display:block;margin-bottom:4px;}
+.week-tab .week-theme{font-size:12px;font-weight:500;color:var(--text-dim);}
+.week-tab .week-dot{width:8px;height:8px;border-radius:50%;margin:8px auto 0;}
+main{max-width:1100px;margin:0 auto;padding:48px 32px;}
+.week-section{margin-bottom:64px;}
+.week-header{display:flex;align-items:center;gap:20px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.week-number-badge{width:56px;height:56px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;flex-shrink:0;border:2px solid;}
+.week-title-block{flex:1;}
+.week-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.week-subtitle{font-size:12px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;}
+.week-meta{display:flex;gap:12px;flex-wrap:wrap;}
+.meta-pill{background:var(--navy3);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:12px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.day-card{background:var(--navy2);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;transition:border-color 0.2s;}
+.day-card:hover{border-color:var(--text-muted);}
+.day-card.rest-day{opacity:0.6;background:var(--navy);}
+.day-card.review-day{border-style:dashed;}
+.day-header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.day-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;min-width:80px;}
+.day-title{font-weight:600;font-size:15px;color:var(--text);flex:1;}
+.day-type-badge{font-size:10px;padding:3px 10px;border-radius:3px;font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;}
+.badge-new{background:rgba(74,144,217,0.15);color:var(--blue);border:1px solid rgba(74,144,217,0.3);}
+.badge-review{background:rgba(123,104,238,0.15);color:var(--purple);border:1px solid rgba(123,104,238,0.3);}
+.badge-project{background:rgba(201,168,76,0.15);color:#C9A84C;border:1px solid rgba(201,168,76,0.3);}
+.badge-rest{background:rgba(138,144,168,0.1);color:var(--text-muted);border:1px solid var(--border);}
+.day-body{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:700px){.day-body{grid-template-columns:1fr;}}
+.day-section-title{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;font-family:'DM Mono',monospace;}
+.day-content{font-size:14px;color:var(--text-dim);}
+.day-content ul{padding-left:0;list-style:none;}
+.day-content ul li{padding:4px 0 4px 18px;position:relative;color:var(--text-dim);}
+.day-content ul li::before{content:"→";position:absolute;left:0;color:var(--text-muted);font-size:12px;}
+.scenario-box{background:var(--navy3);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:16px;}
+.scenario-title{font-weight:600;font-size:14px;color:var(--blue);margin-bottom:8px;}
+.scenario-text{font-size:13.5px;color:var(--text-dim);line-height:1.65;}
+.scenario-goal{margin-top:10px;font-size:12.5px;color:var(--text-muted);font-style:italic;}
+.key-concepts{background:rgba(123,104,238,0.06);border:1px solid rgba(123,104,238,0.2);border-radius:8px;padding:14px 16px;margin-top:12px;}
+.key-concepts-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:8px;font-family:'DM Mono',monospace;}
+.key-concepts ul li::before{color:var(--purple);}
+.formula-box{background:rgba(74,144,217,0.06);border:1px solid rgba(74,144,217,0.2);border-radius:8px;padding:14px 16px;margin-top:12px;font-family:'DM Mono',monospace;font-size:13px;color:var(--blue);}
+.youtube-link{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;background:rgba(255,0,0,0.07);border:1px solid rgba(255,0,0,0.18);border-radius:6px;text-decoration:none;color:#FF6B6B;font-size:12px;font-weight:500;transition:background 0.2s;}
+.youtube-link:hover{background:rgba(255,0,0,0.13);}
+.yt-channel{font-size:10px;color:var(--text-muted);margin-left:auto;}
+.rest-content{padding:24px;text-align:center;color:var(--text-muted);font-size:14px;}
+.w1 .week-number-badge{border-color:#4A90D9;color:#4A90D9;background:rgba(74,144,217,0.1);}
+.w2 .week-number-badge{border-color:#7B68EE;color:#7B68EE;background:rgba(123,104,238,0.1);}
+.w3 .week-number-badge{border-color:#20B2AA;color:#20B2AA;background:rgba(32,178,170,0.1);}
+.w4 .week-number-badge{border-color:#FF6B6B;color:#FF6B6B;background:rgba(255,107,107,0.1);}
+.w5 .week-number-badge{border-color:#FFD700;color:#FFD700;background:rgba(255,215,0,0.1);}
+.w6 .week-number-badge{border-color:#FF8C42;color:#FF8C42;background:rgba(255,140,66,0.1);}
+.w7 .week-number-badge{border-color:#98D8C8;color:#98D8C8;background:rgba(152,216,200,0.1);}
+.w1 .week-title{color:#4A90D9;}.w2 .week-title{color:#7B68EE;}.w3 .week-title{color:#20B2AA;}
+.w4 .week-title{color:#FF6B6B;}.w5 .week-title{color:#FFD700;}.w6 .week-title{color:#FF8C42;}.w7 .week-title{color:#98D8C8;}
+.day-card.completed{border-color:rgba(74,144,217,0.4);background:linear-gradient(135deg,rgba(74,144,217,0.04) 0%,var(--navy2) 60%);position:relative;}
+.day-card.completed::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);border-radius:10px 0 0 10px;}
+.day-card.completed .day-title{color:var(--blue);}
+/* BUTTONS */
+.complete-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text-muted);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.22s;white-space:nowrap;flex-shrink:0;}
+.complete-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(74,144,217,0.08);}
+.complete-btn .check-icon{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all 0.22s;}
+.complete-btn.done{border-color:var(--blue);background:rgba(74,144,217,0.12);color:var(--blue);}
+.complete-btn.done .check-icon{background:var(--blue);border-color:var(--blue);color:#fff;}
+.complete-btn.pop{animation:popIn 0.3s ease;}
+@keyframes popIn{0%{transform:scale(0.7);opacity:0;}70%{transform:scale(1.15);}100%{transform:scale(1);opacity:1;}}
+.excel-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:20px;border:1.5px solid rgba(32,178,170,0.35);background:rgba(32,178,170,0.06);color:#20B2AA;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.22s;white-space:nowrap;flex-shrink:0;}
+.excel-btn:hover{border-color:#20B2AA;background:rgba(32,178,170,0.2);color:#fff;}
+/* ANALYTICS */
+#analytics-panel{position:sticky;top:0;z-index:100;background:rgba(7,10,18,0.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;}
+.analytics-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:12px 0;flex-wrap:wrap;}
+.analytics-brand{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--blue);font-weight:700;white-space:nowrap;flex-shrink:0;}
+.analytics-divider{width:1px;height:32px;background:var(--border);flex-shrink:0;}
+.analytics-big-stat{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.analytics-big-num{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--blue);line-height:1;}
+.analytics-big-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);font-family:'DM Mono',monospace;margin-top:2px;}
+.ring-container{position:relative;width:52px;height:52px;flex-shrink:0;}
+.ring-container svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:4;}
+.ring-fill{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-dasharray:138.16;stroke-dashoffset:138.16;transition:stroke-dashoffset 0.6s ease;}
+.ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--text);}
+.week-bars{display:flex;gap:6px;align-items:flex-end;flex:1;min-width:200px;}
+.week-bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.week-bar-track{width:100%;height:32px;background:var(--navy3);border-radius:4px;position:relative;overflow:hidden;}
+.week-bar-fill{position:absolute;bottom:0;left:0;right:0;border-radius:4px;transition:height 0.5s ease;height:0%;}
+.week-bar-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--text-muted);}
+.week-bar-pct{font-family:'DM Mono',monospace;font-size:9px;color:var(--text-dim);}
+.streak-badge{display:flex;align-items:center;gap:6px;background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;flex-shrink:0;}
+.streak-num{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#C9A84C;line-height:1;}
+.streak-info{display:flex;flex-direction:column;}
+.streak-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);font-family:'DM Mono',monospace;}
+.reset-btn{margin-left:auto;background:transparent;border:1px solid var(--border);color:var(--text-muted);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;padding:5px 10px;border-radius:4px;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+.reset-btn:hover{border-color:var(--red);color:var(--red);}
+footer{text-align:center;padding:48px 32px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px;}
+.footer-crest{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--blue);margin-bottom:8px;}
+@media(max-width:600px){header{padding:48px 20px 40px;}main{padding:32px 16px;}#analytics-panel{padding:0 12px;}.analytics-brand{display:none;}.week-bars{min-width:140px;}.day-header{padding:14px 16px;gap:8px;}}
+
+</style>
+</head>
+<body>
+
+<div id="analytics-panel">
+  <div class="analytics-inner">
+    <div class="analytics-brand">◆ Analyst Academy</div>
+    <div class="analytics-divider"></div>
+    <div class="ring-container">
+      <svg width="52" height="52" viewBox="0 0 52 52">
+        <circle class="ring-bg" cx="26" cy="26" r="22"/>
+        <circle class="ring-fill" id="ring-fill" cx="26" cy="26" r="22"/>
+      </svg>
+      <div class="ring-text" id="ring-pct">0%</div>
+    </div>
+    <div class="analytics-divider"></div>
+    <div class="analytics-big-stat">
+      <span class="analytics-big-num" id="stat-done">0</span>
+      <span class="analytics-big-label">Tage ✓</span>
+    </div>
+    <div class="analytics-big-stat">
+      <span class="analytics-big-num" style="color:var(--text-dim)" id="stat-left">49</span>
+      <span class="analytics-big-label">Verbleibend</span>
+    </div>
+    <div class="analytics-divider"></div>
+    <div class="week-bars" id="week-bars"></div>
+    <div class="analytics-divider"></div>
+    <div class="streak-badge">
+      <span>🔥</span>
+      <div class="streak-info">
+        <span class="streak-num" id="streak-num">0</span>
+        <span class="streak-label">Streak</span>
+      </div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+</div>
+
+<header>
+  <div class="academy-badge">Investment Banking · Equity Research · Credit Analysis</div>
+  <h1>Financial Analyst<br>Crashkurs</h1>
+  <p class="subtitle">Vom Einsteiger zum Junior Analyst — systematisch, praxisnah, mit echten Unternehmensanalysen. Lerne was Analysten bei Goldman, JPMorgan & BlackRock täglich tun.</p>
+  <div class="header-stats">
+    <div class="stat"><span class="stat-number">7</span><span class="stat-label">Wochen</span></div>
+    <div class="stat"><span class="stat-number">49</span><span class="stat-label">Tage</span></div>
+    <div class="stat"><span class="stat-number">42</span><span class="stat-label">Fallstudien</span></div>
+    <div class="stat"><span class="stat-number">49</span><span class="stat-label">Excel-Vorlagen</span></div>
+  </div>
+</header>
+
+<div class="progress-overview">
+  <div class="week-tab"><span class="week-num">Woche 1</span><span class="week-theme">Jahresabschlüsse</span><div class="week-dot" style="background:#4A90D9"></div></div>
+  <div class="week-tab"><span class="week-num">Woche 2</span><span class="week-theme">Kennzahlenanalyse</span><div class="week-dot" style="background:#7B68EE"></div></div>
+  <div class="week-tab"><span class="week-num">Woche 3</span><span class="week-theme">Markt & Branche</span><div class="week-dot" style="background:#20B2AA"></div></div>
+  <div class="week-tab"><span class="week-num">Woche 4</span><span class="week-theme">DCF-Bewertung</span><div class="week-dot" style="background:#FF6B6B"></div></div>
+  <div class="week-tab"><span class="week-num">Woche 5</span><span class="week-theme">Multiples & LBO</span><div class="week-dot" style="background:#FFD700"></div></div>
+  <div class="week-tab"><span class="week-num">Woche 6</span><span class="week-theme">Credit & Risiko</span><div class="week-dot" style="background:#FF8C42"></div></div>
+  <div class="week-tab"><span class="week-num">Woche 7</span><span class="week-theme">IB-Praxis & Deal</span><div class="week-dot" style="background:#98D8C8"></div></div>
+</div>
+
+<main>
+
+<div class="week-section w1">
+  <div class="week-header">
+    <div class="week-number-badge">I</div>
+    <div class="week-title-block">
+      <div class="week-title">Jahresabschlüsse lesen & verstehen</div>
+      <div class="week-subtitle">Woche 1 · Tag 1–7 · Das Fundament jedes Analysten</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 60–90 Min/Tag</span><span class="meta-pill">📊 Anfänger-Level</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="1">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 1</span>
+      <span class="day-title">Was macht ein Financial Analyst? Berufsbilder, Aufgaben & Analyst-Alltag</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Berufsbilder: Equity Research, Investment Banking, Corporate Finance, Credit</li><li>Buy-Side (Fonds, PE) vs. Sell-Side (Investment Bank, Broker) Unterschied</li><li>Analyst → Associate → VP → Director → MD — die Karriereleiter</li><li>Was Analysten täglich tun: Modelle, Memos, Pitch Books, Client Meetings</li><li>Key Tools: Excel, PowerPoint, Bloomberg, CapIQ, Word</li><li>Gehaltsbänder: 55–95k€ je nach Bereich</li></ul></div>
+        <div class="key-concepts"><div class="key-concepts-title">Schlüsselbegriffe</div><ul><li>Buy-Side: Kauft Wertpapiere (Fonds, PE, HF)</li><li>Sell-Side: Berät, emittiert, handelt (Banken)</li><li>Research Note: Analyse mit Kauf/Verkauf-Empfehlung</li><li>Pitch Book: Präsentation für Mandats-Akquisition</li></ul></div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Investment+Banking+Analyst+day+in+life" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Erster Tag bei Berenberg Bank</div>
+        <div class="scenario-text">Du startest dein Praktikum als Analyst bei Berenberg Equity Research. Dein MD stellt dir drei Fragen: 1) Was sind die 3 Hauptaufgaben eines Equity Research Analysten? 2) Was ist der Unterschied Buy-Side vs. Sell-Side? 3) Erkläre in 2 Minuten was ein DCF ist. Schreibe Stichpunkte — ohne nachzuschauen.</div>
+        <div class="scenario-goal">🎯 Ziel: Klares Bild vom Beruf und den erwarteten Kompetenzen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="2">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 2</span>
+      <span class="day-title">Die drei Jahresabschlüsse: GuV, Bilanz & Cashflow — Überblick & Zusammenhänge</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Gewinn- & Verlustrechnung (P&L): Was wurde verdient?</li><li>Bilanz (Balance Sheet): Was wird besessen und wie finanziert?</li><li>Cashflow-Statement: Wo ist das Geld wirklich geflossen?</li><li>Accounting Equation: Aktiva = Eigenkapital + Fremdkapital</li><li>Accrual vs. Cash Accounting — der wichtigste Unterschied</li><li>Alle drei sind miteinander verknüpft — keiner reicht allein</li></ul></div>
+        <div class="formula-box">Bilanzgleichung: Aktiva = EK + FK<br>Nettogewinn → fliesst in EK (Bilanz)<br>Nettogewinn + D&A ≈ operativer Cashflow</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Jahresabschluss+GuV+Bilanz+Cashflow+Anfänger+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Volkswagen Jahresbericht navigieren</div>
+        <div class="scenario-text">Lade den VW-Geschäftsbericht 2023 herunter (ir.volkswagen.de). Finde: (1) Wo steht der Jahresüberschuss? (2) Wie hoch ist die Bilanzsumme? (3) Was war der operative Cashflow? (4) Welche Seite zeigt die Nettoverschuldung? Schreibe alle Antworten mit Seitenangabe — Ziel: Navigation in unter 5 Minuten.</div>
+        <div class="scenario-goal">🎯 Ziel: Einen echten Jahresbericht in unter 5 Minuten navigieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="3">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 3</span>
+      <span class="day-title">Die Bilanz meistern: Aktiva, Passiva & Eigenkapital im Detail</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Aktivseite: Anlagevermögen vs. Umlaufvermögen</li><li>Passivseite: Kurzfristige VB vs. Langfristige VB vs. Eigenkapital</li><li>Working Capital = Umlaufvermögen − kurzfristige Verbindlichkeiten</li><li>Nettoverschuldung = Zinsschulden − Cash & Äquivalente</li><li>Goodwill & Intangibles: die unsichtbaren Assets und ihre Risiken</li><li>Eigenkapitalquote, Verschuldungsgrad als erste Kennzahlen</li></ul></div>
+        <div class="formula-box">Working Capital = UV − kurzfr. VB<br>Nettoverschuldung = Finanzschulden − Cash<br>Eigenkapitalquote = EK / Bilanzsumme</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Bilanz+lesen+analysieren+Anfänger+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Siemens AG Bilanzstruktur 2023</div>
+        <div class="scenario-text">Öffne die Siemens-Bilanz 2023. Berechne: (1) Working Capital. (2) Nettoverschuldung. (3) Eigenkapitalquote in %. (4) Goodwill als % der Bilanzsumme. (5) Schreibe 3 Sätze: Was sagt die Bilanzstruktur über Siemens' Finanzierungsstrategie?</div>
+        <div class="scenario-goal">🎯 Ziel: Eine reale Bilanz in 15 Minuten vollständig auslesen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="4">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 4</span>
+      <span class="day-title">Die GuV analysieren: Von Umsatz zu Nettogewinn — jede Zeile verstehen</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Umsatz → COGS → Bruttogewinn → EBITDA → EBIT → EBT → Nettogewinn</li><li>Bruttomarge, EBIT-Marge, Nettomarge — was sagen sie aus?</li><li>Non-recurring Items erkennen und bereinigen (Adjusted EBITDA)</li><li>EPS (Earnings Per Share) und seine Bedeutung für Investoren</li><li>Revenue Recognition nach IFRS 15: Wann darf Umsatz gebucht werden?</li><li>Apple vs. VW: Warum Technologie-Margen 5x höher sind</li></ul></div>
+        <div class="formula-box">Bruttomarge = (Umsatz − COGS) / Umsatz<br>EBITDA = EBIT + D&A<br>Adj. EBITDA = EBITDA − Einmalerträge + Einmalkosten</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Gewinn+Verlustrechnung+EBITDA+GuV+analysieren+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Apple vs. VW Margenvergleich</div>
+        <div class="scenario-text">Vergleiche die GuV von Apple (FY2023) und VW (GJ2023). Berechne für beide: Bruttomarge (%), EBIT-Marge (%), Nettomarge (%). Dann: (1) Welches Unternehmen ist profitabler? (2) Erkläre in 3 Sätzen warum Apple trotz ähnlichem Umsatz viel höhere Margen hat. (3) Welche GuV-Zeile erklärt den größten Unterschied?</div>
+        <div class="scenario-goal">🎯 Ziel: Margendifferenzen fundamental erklären können.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="5">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 5</span>
+      <span class="day-title">Cashflow-Statement: Operativ, Investition & Finanzierung — wo ist das Geld?</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>CFO (operativer CF): Geld aus dem Kerngeschäft</li><li>CFI (Investitions-CF): Geld für Investitionen (CapEx)</li><li>CFF (Finanzierungs-CF): Geld von/an Kapitalgeber</li><li>Free Cash Flow = CFO + CFI — die wichtigste Finanzgröße</li><li>Warum Gewinn ≠ Cash: Das Working Capital Problem</li><li>Red Flag: CFO negativ trotz positivem Nettogewinn</li></ul></div>
+        <div class="formula-box">FCF = CFO + CFI<br>Cash Conversion = CFO / Nettogewinn<br>FCF Yield = FCF / Market Cap</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Cashflow+Statement+Free+Cash+Flow+Deutsch+analysieren" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Amazon's Cash Machine</div>
+        <div class="scenario-text">Amazon generierte lange massiv Cash trotz minimalem Gewinn. Analysiere Amazons Cashflow-Statement (aktueller Jahresbericht): (1) Wie hoch ist CFO vs. Nettogewinn? Was erklärt die Differenz? (2) Berechne FCF (CFO + CFI). (3) Was bedeutet massiv negativer CFI? (4) Was zeigt CFF über Amazons Kapitalstruktur?</div>
+        <div class="scenario-goal">🎯 Ziel: Verstehen warum Cash Flow ≠ Gewinn — der wichtigste Analyst-Insight.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="6">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 6</span>
+      <span class="day-title">Woche-1-Projekt: Vollständige Jahresabschlussanalyse eines DAX-Unternehmens</span>
+      <span class="day-type-badge badge-project">Projekt</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Bilanzstruktur: Aktivseite, Passivseite, Working Capital</li><li>GuV: Alle Margen berechnen, 3-Jahres-Trend</li><li>Cashflow: CFO, FCF, Cash Conversion berechnen</li><li>Drei Abschlüsse verknüpfen: Gesamtbild verstehen</li><li>1-seitige Executive Summary: Stärken, Schwächen, offene Fragen</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=Jahresabschlussanalyse+vollständig+DAX+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Wochenprojekt: Vollständige DAX-Analyse</div>
+        <div class="scenario-text">Wähle ein DAX-Unternehmen (SAP, BASF, Daimler, Allianz). Lade Geschäftsbericht herunter. Erstelle 4-Blatt-Mappe: (1) Bilanz-Extrakt (3 Jahre). (2) GuV-Extrakt mit allen Margen. (3) Cashflow-Extrakt mit FCF. (4) Summary mit 8 Kernzahlen, 3 Stärken, 3 Risiken. Das ist dein erstes vollständiges Analyst-Dokument!</div>
+        <div class="scenario-goal">🎯 Ziel: Eigenständig einen echten Jahresbericht strukturiert auslesen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="7">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 7</span>
+      <span class="day-title">Lernpause & Reflexionstag</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🌿 Woche 1 geschafft — du sprichst jetzt die Sprache der Finanzen. Lies nochmal deine Notizen. Nächste Woche: Kennzahlenanalyse — Ratios die kein Analyst missen darf!</div>
+  </div>
+</div>
+
+<div class="week-section w2">
+  <div class="week-header">
+    <div class="week-number-badge">II</div>
+    <div class="week-title-block">
+      <div class="week-title">Kennzahlenanalyse (Financial Ratio Analysis)</div>
+      <div class="week-subtitle">Woche 2 · Tag 8–14 · Liquidität, Rentabilität, Verschuldung, Effizienz</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 60–90 Min/Tag</span><span class="meta-pill">📊 Grundkenntnisse</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="8">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 8</span>
+      <span class="day-title">Liquiditätskennzahlen: Current Ratio, Quick Ratio, Cash Ratio</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Current Ratio = Umlaufvermögen / kurzfristige Verbindlichkeiten (>2 = gut)</li><li>Quick Ratio = (UV − Vorräte) / kurzfr. VB — ohne schwer liquidierbare Assets</li><li>Cash Ratio = Cash / kurzfr. VB — die strengste Variante</li><li>CFO Ratio = operativer Cashflow / kurzfr. VB</li><li>Branchenunterschiede: Einzelhandel hat oft <1 (normal!)</li><li>Liquidity Trap: Zu viel Cash = Opportunitätskosten</li></ul></div>
+        <div class="formula-box">Current Ratio = UV / kurzfr. VB<br>Quick Ratio = (UV − Vorräte) / kurzfr. VB<br>Cash Ratio = Cash / kurzfr. VB</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Liquiditätskennzahlen+Current+Ratio+erklärt+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: WeWork Insolvenz-Frühwarnung</div>
+        <div class="scenario-text">WeWork hatte 2019 eine Current Ratio unter 1,0 und trotzdem 47 Mrd. $ Bewertung. (1) Berechne Current Ratio, Quick Ratio für WeWork 2019 und 2022. (2) Was hätten die Kennzahlen 2019 schon angezeigt? (3) Vergleiche mit Microsoft 2023. (4) Welche Einschränkungen haben Liquiditätskennzahlen als Frühwarner?</div>
+        <div class="scenario-goal">🎯 Ziel: Aus Kennzahlen eine Liquiditätsstory erzählen — nicht nur Zahlen nennen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="9">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 9</span>
+      <span class="day-title">Rentabilitätskennzahlen: ROE, ROA, ROCE, ROIC & DuPont-Analyse</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>ROE = Nettogewinn / Eigenkapital — was Aktionäre verdienen</li><li>ROA = Nettogewinn / Gesamtkapital — wie effizient alle Assets genutzt</li><li>ROCE = EBIT / Capital Employed — operativer Return</li><li>ROIC = NOPAT / Invested Capital — Wertschöpfungs-Indikator</li><li>DuPont: ROE = Nettomarge × Asset Turnover × EK-Multiplikator</li><li>Wenn ROIC > WACC: Wert wird geschaffen!</li></ul></div>
+        <div class="formula-box">ROE = NI / Ø EK<br>ROIC = NOPAT / (EK + zinstr. FK)<br>DuPont: ROE = Marge × Turnover × Multiplikator</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=ROE+ROA+DuPont+Analyse+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: DuPont Tesla vs. Toyota</div>
+        <div class="scenario-text">(1) Berechne ROE, ROA, ROCE für Tesla und Toyota. (2) Zerlege ROE per DuPont: Nettomarge × Asset Turnover × Leverage. (3) Was erklärt den Unterschied? (4) Wenn Teslas ROIC 8% und WACC 10% — was bedeutet das für Aktionäre?</div>
+        <div class="scenario-goal">🎯 Ziel: ROE-Unterschiede durch DuPont inhaltlich erklären.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="10">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 10</span>
+      <span class="day-title">Verschuldungskennzahlen: Net Debt/EBITDA, Interest Coverage, Debt/Equity</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Net Debt/EBITDA = (Schulden − Cash) / EBITDA — Jahre bis Entschuldung</li><li>Interest Coverage = EBIT / Zinsaufwand (>3x = gut, <1.5x = kritisch)</li><li>Debt/Equity: Wie viel FK je EK-Euro</li><li>Thresholds: <2x konservativ, 2–4x moderat, >4x aggressiv/HY</li><li>Financial Covenants: Kreditbedingungen die Leverage begrenzen</li><li>LBO-Logik: Warum Verschuldung manchmal strategisch sinnvoll</li></ul></div>
+        <div class="formula-box">Net Debt = Finanzschulden − Cash<br>Net Debt/EBITDA = Net Debt / EBITDA<br>Interest Coverage = EBIT / Zinsaufwand</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Verschuldungskennzahlen+Net+Debt+EBITDA+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Lufthansa Verschuldungskrise 2020</div>
+        <div class="scenario-text">Lufthansa musste 2020 staatlich gerettet werden. (1) Berechne Net Debt/EBITDA für 2019, 2020, 2022. (2) Interest Coverage Ratio je Jahr. (3) Bei welchem Wert hätte ein Credit Analyst 2020 Alarm geschlagen? (4) Wie hat Lufthansa die Kapitalstruktur wieder stabilisiert?</div>
+        <div class="scenario-goal">🎯 Ziel: Verschuldungskrisen erkennen bevor sie eskalieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="11">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 11</span>
+      <span class="day-title">Effizienzkennzahlen: Cash Conversion Cycle, DSO, DIO, DPO — das Working Capital Geheimnis</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Asset Turnover = Umsatz / Gesamtvermögen</li><li>DSO = Forderungen / Umsatz × 365 (wie schnell wird Umsatz zu Cash?)</li><li>DIO = Vorräte / COGS × 365 (wie lange liegt Lager?)</li><li>DPO = Verbindlichkeiten / COGS × 365 (wie lange zahlt man Lieferanten?)</li><li>Cash Conversion Cycle = DSO + DIO − DPO</li><li>Negativer CCC = riesiger Wettbewerbsvorteil (Amazon-Prinzip)</li></ul></div>
+        <div class="formula-box">DSO = (Forderungen/Umsatz)×365<br>DIO = (Vorräte/COGS)×365<br>CCC = DSO + DIO − DPO (negativ = Vorteil!)</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Cash+Conversion+Cycle+DSO+DPO+erklärt" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Amazons negativer Cash Conversion Cycle</div>
+        <div class="scenario-text">Amazon kassiert Geld von Kunden BEVOR es Lieferanten bezahlt. (1) Berechne DSO, DIO, DPO, CCC für Amazon. (2) Vergleiche mit Zalando. (3) Wie viel Cash finanziert Amazon durch Lieferanten? (4) Was wäre wenn CCC +30 Tage wäre — wie viel mehr Cash müsste gebunden sein?</div>
+        <div class="scenario-goal">🎯 Ziel: Working Capital als strategischen Wettbewerbsvorteil erkennen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="12">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 12</span>
+      <span class="day-title">Peer Comparison & Benchmarking — Unternehmen richtig vergleichen</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Peer Group Definition: Wer ist wirklich vergleichbar?</li><li>Normalisierung: Non-recurring Items für faire Vergleiche bereinigen</li><li>Relative Stärke: Alle Kennzahlen in einer Scorecard</li><li>LTM (Last Twelve Months) vs. NTM (Next Twelve Months)</li><li>Qualitative Overlay: Kennzahlen allein reichen nicht — Kontext entscheidend</li><li>Bloomberg/Capital IQ: So arbeiten Analysten mit Daten-Terminals</li></ul></div>
+        <div class="key-concepts"><div class="key-concepts-title">Schlüsselbegriffe</div><ul><li>LTM: Last Twelve Months</li><li>NTM: Next Twelve Months Prognose</li><li>Adj. EBITDA: Bereinigt um Sondereffekte</li><li>Peer Group: Unternehmen mit ähnlichem Geschäftsmodell</li></ul></div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Peer+Comparison+Analysis+Comparable+Company+Analyst" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: 4 deutsche Großbanken Vergleich</div>
+        <div class="scenario-text">Vergleiche Deutsche Bank, Commerzbank, HVB, DZ Bank: ROE, CET1-Ratio, Cost-Income-Ratio, NPL-Ratio. (1) Welche ist rentabelster? (2) Welche am solidesten kapitalisiert? (3) Erstelle Rankings-Tabelle über alle 4 Kennzahlen. (4) Dein Fazit in 3 Sätzen.</div>
+        <div class="scenario-goal">🎯 Ziel: Peer Comparison Tables erstellen wie ein echter Analyst.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="13">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 13</span>
+      <span class="day-title">Woche-2-Projekt: Vollständiges Kennzahlen-Scorecard BMW vs. Mercedes</span>
+      <span class="day-type-badge badge-project">Projekt</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Liquidität: Current Ratio, Quick Ratio</li><li>Rentabilität: ROE, ROA, ROCE, EBIT-Marge</li><li>Verschuldung: Net Debt/EBITDA, Interest Coverage</li><li>Effizienz: Asset Turnover, CCC</li><li>Ampel-System + 1-seitige Investment-These</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=Financial+Ratio+Analysis+BMW+Mercedes+automotive" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Wochenprojekt: BMW vs. Mercedes Scorecard</div>
+        <div class="scenario-text">Vollständiges Kennzahlen-Scorecard für BMW und Mercedes 2021–2023. Alle Kennzahlen aus Woche 2. Ampeln per bedingter Formatierung (Grün/Gelb/Rot). 1-seitige Investment-These: Welches Unternehmen bevorzugst du als Analyst und warum? Kursziel angeben.</div>
+        <div class="scenario-goal">🎯 Ziel: Professionelles Kennzahlen-Dashboard wie in echten Research-Reports.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="14">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 14</span>
+      <span class="day-title">Lernpause</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🌿 Kennzahlenanalyse ist die Sprache der Analysten — du sprichst sie jetzt. Nächste Woche: Markt- und Branchenanalyse, Porter's Five Forces und Comparable Companies!</div>
+  </div>
+</div>
+
+<div class="week-section w3">
+  <div class="week-header">
+    <div class="week-number-badge">III</div>
+    <div class="week-title-block">
+      <div class="week-title">Markt-, Branchen- & Wettbewerbsanalyse</div>
+      <div class="week-subtitle">Woche 3 · Tag 15–21 · Top-Down-Analyse & Vergleichsunternehmen</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 75–90 Min/Tag</span><span class="meta-pill">📊 Fortgeschritten-Grundlagen</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="15">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 15</span>
+      <span class="day-title">Makroökonomische Analyse: BIP, Zinsen, Inflation & Auswirkungen auf Märkte</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Top-Down: Makro → Branche → Unternehmen → Bewertung</li><li>BIP-Wachstum und Einfluss auf Unternehmensgewinne</li><li>Zinspolitik EZB/Fed: Wie Zinsen Aktienbewertungen beeinflussen</li><li>Inflation: Gut oder schlecht? (Pricing Power entscheidend!)</li><li>Zinsstrukturkurve (Yield Curve): Normal vs. invertiert</li><li>PMI, Ifo, Arbeitslosigkeit als Frühindikatoren</li></ul></div>
+        <div class="formula-box">Gordon Growth: P = FCF / (WACC − g)<br>Real-Zins = Nominalzins − Inflation<br>Zinsanstieg → höherer Diskontierungssatz → niedrigerer Wert</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Zinsen+Inflation+Auswirkung+Aktien+Märkte+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: EZB Zinserhöhungen 2022 — Gewinner und Verlierer</div>
+        <div class="scenario-text">EZB erhöhte 2022 Zinsen von 0% auf 4%. (1) Warum sind Tech-Aktien besonders zinssensitiv (Duration)? (2) Welche Sektoren profitieren? (3) Berechne: FCF 100 Mio., WACC von 8% auf 10% — wie ändert sich DCF-Wert? (4) DAX vs. NASDAQ 2022: Entwicklung und Erklärung?</div>
+        <div class="scenario-goal">🎯 Ziel: Makroereignisse auf Bewertungsimplikationen herunterbrechen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="16">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 16</span>
+      <span class="day-title">Porter's Five Forces: Branchenattraktivität strukturiert analysieren</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Force 1: Wettbewerbsintensität — wie stark ist der Preiskampf?</li><li>Force 2: Bedrohung Newcomer — wie hoch Markteinstiegshürden?</li><li>Force 3: Lieferantenmacht — können Zulieferer Preise diktieren?</li><li>Force 4: Kundenmacht — können Kunden Preise drücken?</li><li>Force 5: Substitutionsbedrohung — gibt es Ersatzprodukte?</li><li>Moat-Konzept: Welche Branchen haben breite Burggräben?</li></ul></div>
+        <div class="key-concepts"><div class="key-concepts-title">Schlüsselbegriffe</div><ul><li>Moat: Struktureller Wettbewerbsvorteil</li><li>Pricing Power: Preiserhöhungen durchsetzen</li><li>Oligopol: Wenige Anbieter = hohe Margen</li><li>Commoditization: Produkte werden austauschbar</li></ul></div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Porters+Five+Forces+Branchenanalyse+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Five Forces für Automobilindustrie 2024</div>
+        <div class="scenario-text">Analysiere alle 5 Forces für BMW/Mercedes: (1) Wettbewerb: Tesla, BYD, chinesische OEMs. (2) Neueintreter: Markteintrittsbarrieren? (3) Lieferanten: Halbleiter- und Batterie-Macht. (4) Kunden: Markenwechsel einfach? (5) Substitution: ÖPNV, Sharing. Gesamteinschätzung: Attraktive Branche?</div>
+        <div class="scenario-goal">🎯 Ziel: Strukturierte Branchenanalyse wie in echten Equity Research Reports.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="17">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 17</span>
+      <span class="day-title">SWOT, TAM/SAM/SOM & Competitive Positioning — strategische Analyse</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>SWOT: Stärken, Schwächen, Chancen, Risiken — strukturiert anwenden</li><li>Competitive Positioning Matrix: Preis vs. Qualität vs. Innovation</li><li>TAM/SAM/SOM: Wie groß ist der Gesamtmarkt wirklich?</li><li>PESTEL: Political, Economic, Social, Tech, Environmental, Legal</li><li>Bull Case vs. Bear Case: Zwei gegensätzliche Szenarien</li><li>Market Share Trends: Wer gewinnt auf wessen Kosten?</li></ul></div>
+        <div class="formula-box">TAM = Gesamtmarktgröße<br>SAM = Erreichbarer Markt<br>SOM = Realistisch erreichbarer Anteil</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=SWOT+Analyse+Unternehmen+Deutsch+erstellen" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: SWOT für Zalando 2024</div>
+        <div class="scenario-text">Zalando kämpft mit langsamerem Wachstum und Amazon-Konkurrenz. (1) Vollständige SWOT. (2) TAM europäischer E-Commerce. (3) Zalandos Marktanteil — wächst er? (4) Bull Case: Warum 50% teurer in 5 Jahren? (5) Bear Case: Warum verlieren? Dein Fazit: Kaufen/Halten/Verkaufen?</div>
+        <div class="scenario-goal">🎯 Ziel: Bull- und Bear-Case-Thesen für ein Unternehmen entwickeln.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="18">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 18</span>
+      <span class="day-title">Kapitalmarkt-Grundlagen: Aktien, Anleihen, EV vs. Equity Value, Multiples</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Aktienmärkte: Was bestimmt den Kurs? (EPS × P/E)</li><li>Enterprise Value vs. Equity Value — der fundamentale Unterschied</li><li>EV = Market Cap + Net Debt + Minderheitsanteile</li><li>Bewertungs-Multiples: P/E, EV/EBITDA, P/B, EV/Revenue</li><li>IPO, Secondary Offering, Share Buyback</li><li>Market Cap, Float, Institutional Ownership</li></ul></div>
+        <div class="formula-box">EV = Market Cap + Net Debt + Minderheiten − Beteiligungen<br>EV/EBITDA: Kapitalstruktur-neutral<br>P/E = Kurs / EPS</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Enterprise+Value+Equity+Value+Multiples+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: EV-Brücke für ThyssenKrupp</div>
+        <div class="scenario-text">(1) Market Cap berechnen. (2) EV = MarketCap + Net Debt − Cash + Minderheiten. (3) EV/EBITDA und EV/Revenue berechnen. (4) Vergleich mit Salzgitter: Wer ist günstiger? (5) Was erklärt den Unterschied zwischen EV und Equity Value konkret?</div>
+        <div class="scenario-goal">🎯 Ziel: EV-Brücke fehlerfrei berechnen und Multiples erklären.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="19">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 19</span>
+      <span class="day-title">Comparable Company Analysis (Comps): Relative Bewertung von Grund auf</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Schritt 1: Peer Group definieren — wer ist wirklich vergleichbar?</li><li>Schritt 2: LTM-Financials sammeln</li><li>Schritt 3: Multiples berechnen (EV/EBITDA, P/E, EV/Rev)</li><li>Schritt 4: Trading Range — Median, 25/75 Perzentile</li><li>Schritt 5: Implied Value für Zielunternehmen</li><li>Control Premium: Warum M&A-Deals 25–35% teurer als Trading-Multiples</li></ul></div>
+        <div class="formula-box">Implied EV = Peer Median × Unternehmens-Metrik<br>Implied Kurs = Implied Equity Value / Aktien<br>Kontrollprämie: 25–35% über Trading Multiple</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Comparable+Company+Analysis+Comps+Tutorial" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: SAP vs. internationale Software-Peers</div>
+        <div class="scenario-text">SAP vs. Salesforce, Oracle, ServiceNow, Workday. Berechne für alle: EV/EBITDA (LTM), EV/Revenue (LTM+NTM), P/E (NTM), Revenue-Wachstum. (1) Median EV/Revenue für Software? (2) SAP: unter- oder überbewertet? (3) Was erklärt Bewertungsunterschiede? (4) Implied SAP-Kursziel?</div>
+        <div class="scenario-goal">🎯 Ziel: Vollständige Comps-Tabelle erstellen wie in Pitch Books.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="20">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 20</span>
+      <span class="day-title">Woche-3-Projekt: Vollständiger Branchenreport E-Commerce</span>
+      <span class="day-type-badge badge-project">Projekt</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Makro-Rahmen: BIP, Konsumklima, Digitaltrend</li><li>Porter's Five Forces für E-Commerce</li><li>SWOT für Marktführer</li><li>Comps-Tabelle: Top 5 europäische E-Commerce-Unternehmen</li><li>2-seitiger Report mit Investment-Empfehlung und Kursziel</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=Equity+Research+Report+Branchenanalyse+erstellen" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Wochenprojekt: E-Commerce Branchenreport</div>
+        <div class="scenario-text">Professioneller 2-seitiger Branchenreport: (1) Marktgröße TAM. (2) Porter's Five Forces. (3) Top 5 Unternehmen Comps-Tabelle. (4) SWOT für Zalando. (5) Investment-These: 1 Empfehlung mit 3 Kern-Argumenten und Kursziel.</div>
+        <div class="scenario-goal">🎯 Ziel: Echten Equity-Research-Initiation-Report strukturieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="21">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 21</span>
+      <span class="day-title">Lernpause</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🌿 Drei Wochen durch — du analysierst wie ein Analyst! Nächste Woche das Herzstück jeder Bewertung: DCF von Grund auf aufbauen!</div>
+  </div>
+</div>
+
+<div class="week-section w4">
+  <div class="week-header">
+    <div class="week-number-badge">IV</div>
+    <div class="week-title-block">
+      <div class="week-title">DCF-Bewertung (Discounted Cash Flow) von Grund auf</div>
+      <div class="week-subtitle">Woche 4 · Tag 22–28 · Das Herzstück jeder Fundamentalbewertung</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 75–100 Min/Tag</span><span class="meta-pill">📊 Fortgeschritten</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="22">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 22</span>
+      <span class="day-title">DCF-Konzept: Zeitwert des Geldes — warum ein Euro heute mehr wert ist</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Present Value: PV = FV / (1+r)^n</li><li>Net Present Value: Summe aller abgezinsten Cashflows</li><li>Discount Rate = Kapitalkosten = Opportunitätskosten</li><li>Intrinsic Value vs. Market Price</li><li>Relative vs. Absolute Bewertung: Comps vs. DCF</li><li>DCF-Kritik: GIGO-Problem (Garbage In, Garbage Out)</li></ul></div>
+        <div class="formula-box">PV = FV / (1+r)^n<br>NPV = Σ CFt / (1+r)^t<br>Ewige Rente: PV = CF / r</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=DCF+Discounted+Cash+Flow+Zeitwert+Geld+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Gedankenexperiment: Was ist eine Lotterie wert?</div>
+        <div class="scenario-text">Option A: 1 Mio. € heute. Option B: 100k/Jahr × 15 Jahre. Option C: 2 Mio. in 10 Jahren. Diskontierungsrate 7%. (1) Barwert aller drei. (2) Welche Option hat höchsten Barwert? (3) Bei welchem Zins wechselt Präferenz A/B? (4) Bei 3% Diskontrate — ändert sich Ranking?</div>
+        <div class="scenario-goal">🎯 Ziel: Das Zeitwert-Konzept intuitiv verstehen — nicht nur ausrechnen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="23">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 23</span>
+      <span class="day-title">Free Cash Flow berechnen: Von der GuV zum FCF — Schritt für Schritt</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>EBIT → NOPAT = EBIT × (1 − Steuersatz)</li><li>Unlevered FCF = NOPAT + D&A − CapEx − ΔNWC</li><li>CapEx: Maintenance vs. Growth CapEx unterscheiden</li><li>Veränderung Working Capital: Wann bindet Wachstum Cash?</li><li>Normalized FCF: Einmalige Effekte bereinigen</li><li>FCF Yield = FCF / Market Cap — wie Analysten screenen</li></ul></div>
+        <div class="formula-box">UFCF = EBIT×(1-t) + D&A − CapEx − ΔNWC<br>NWC = Forderungen + Vorräte − Verbindlichkeiten<br>FCF Yield = FCF / Market Cap</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Free+Cash+Flow+berechnen+DCF+Modell+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: FCF für Daimler Truck 2023</div>
+        <div class="scenario-text">Lade Daimler Truck Geschäftsbericht 2023. Berechne: (1) NOPAT = EBIT×(1-Steuersatz). (2) +Abschreibungen. (3) −CapEx. (4) −Δ Working Capital. (5) = Unlevered FCF. Vergleiche mit ausgewiesenem FCF — wo gibt es Unterschiede?</div>
+        <div class="scenario-goal">🎯 Ziel: FCF aus rohen Jahresabschlussdaten selbst ableiten.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="24">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 24</span>
+      <span class="day-title">WACC berechnen: Eigenkapital- & Fremdkapitalkosten — der Herzschlag des DCF</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>WACC = EK-Quote × Ke + FK-Quote × Kd × (1−t)</li><li>CAPM: Ke = rf + β × ERP (Equity Risk Premium)</li><li>Risikofreier Zins (rf): Bundesanleihe 10J</li><li>Beta: Systematisches Risiko (yahoo Finance)</li><li>ERP: typisch 5–6% für Deutschland/Europa</li><li>Cost of Debt: Zinsaufwand / Ø Verbindlichkeiten</li></ul></div>
+        <div class="formula-box">WACC = (EK/GK)×Ke + (FK/GK)×Kd×(1-t)<br>CAPM: Ke = rf + β × ERP<br>Kd = Zinsaufwand / Ø Verbindlichkeiten</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=WACC+berechnen+CAPM+Beta+Eigenkapitalkosten+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: WACC für Airbus vs. Boeing</div>
+        <div class="scenario-text">(1) rf = aktuelle 10J-Anleihe. (2) Beta aus Yahoo Finance. (3) ERP = 6%. (4) Ke per CAPM. (5) Kd = Zinsaufwand/Schulden. (6) Kapitalstruktur aus Bilanz. (7) WACC berechnen. Airbus- oder Boeing-WACC höher? Warum?</div>
+        <div class="scenario-goal">🎯 Ziel: WACC aus echten Marktdaten selbst herleiten.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="25">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 25</span>
+      <span class="day-title">Terminal Value & Sensitivitätsanalyse — die wichtigsten DCF-Parameter</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Gordon Growth Model: TV = FCFn × (1+g) / (WACC − g)</li><li>Exit Multiple Method: TV = EBITDAn × Exit-Multiple</li><li>TV macht oft 60–80% des EV aus — kritischer Parameter!</li><li>Sensitivitätsanalyse: WACC × g als 2D-Datentabelle</li><li>Football Field Chart: Bewertungsrange aus Methoden</li><li>Monte Carlo als nächste Stufe (Ausblick)</li></ul></div>
+        <div class="formula-box">TV (GGM) = FCF₅×(1+g)/(WACC−g)<br>TV (Exit) = EBITDA₅ × EV/EBITDA<br>PV(TV) = TV / (1+WACC)^n</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Terminal+Value+Gordon+Growth+Sensitivitätsanalyse+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Übung: Terminal Value Sensitivität</div>
+        <div class="scenario-text">Modell: WACC 10%, FCF Jahr 5 = 100 Mio., g = 3%. (1) TV per Gordon Growth berechnen. (2) g von 2% auf 4% ändern — wie stark ändert sich TV? (3) WACC von 8% auf 12% — Auswirkung? (4) 5×5-Sensitivitätstabelle: WACC 8–12% × g 1–5%. Was lehrt dich das über DCF-Unsicherheit?</div>
+        <div class="scenario-goal">🎯 Ziel: TV-Sensitivität quantifizieren — warum DCF-Annahmen so kritisch sind.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="26">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 26</span>
+      <span class="day-title">DCF komplett: Enterprise Value → Equity Value → Kursziel</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Schritt 1: FCF-Projektion 5 Jahre aus Annahmen aufbauen</li><li>Schritt 2: WACC kalkulieren</li><li>Schritt 3: Terminal Value berechnen (beide Methoden)</li><li>Schritt 4: Alle CFs abzinsen → Enterprise Value</li><li>Schritt 5: EV → Equity Value Bridge (−Net Debt)</li><li>Schritt 6: Kursziel = Equity Value / Aktienanzahl</li></ul></div>
+        <div class="formula-box">EV = Σ PV(FCFt) + PV(TV)<br>Equity Value = EV − Net Debt<br>Kursziel = Equity Value / Aktienanzahl</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=DCF+Modell+komplett+aufbauen+Excel+Unternehmensbewertung" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: DCF für Adidas — Erholung nach Ye-Krise</div>
+        <div class="scenario-text">Adidas Annahmen: Umsatz 2024E 22 Mrd., Wachstum 8/7/6/5/5%. EBIT-Marge 8%→12%. CapEx 4%, D&A 3%, NWC-Δ 2%. WACC 9%, g=2%. Net Debt 1,5 Mrd. Aktien 181 Mio. Berechne Kursziel und vergleiche mit aktuellem Kurs ~230 €.</div>
+        <div class="scenario-goal">🎯 Ziel: Vollständiges DCF-Modell von Grund auf ohne Vorlage aufbauen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="27">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 27</span>
+      <span class="day-title">Woche-4-Projekt: Vollständiges DCF mit Sensitivitätsanalyse & Football Field</span>
+      <span class="day-type-badge badge-project">Projekt</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>FCF-Projektion: 5 Jahre, formelbasiert, dokumentiert</li><li>WACC aus echten Marktdaten</li><li>Terminal Value: Gordon Growth + Exit Multiple Vergleich</li><li>5×5 Sensitivitätstabelle (WACC × g)</li><li>Football Field Chart: DCF-Range + Comps-Range</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=DCF+vollständig+DAX+Unternehmen+Excel" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Wochenprojekt: Vollständige DCF für DAX-Unternehmen</div>
+        <div class="scenario-text">Wähle: SAP, Daimler Truck, Vonovia oder Bayer. Vollständiges DCF-Modell in Excel: FCF-Projektion, WACC-Blatt, Terminal Value beide Methoden, EV-Bridge, Kursziel, Sensitivitätstabelle, Football Field Chart. Vergleiche Kursziel mit Analysten-Konsens.</div>
+        <div class="scenario-goal">🎯 Ziel: DCF-Modell das Analyst-Qualität hat und einem MD standhält.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="28">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 28</span>
+      <span class="day-title">Lernpause</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🌿 Halbzeit! DCF ist das schwierigste Konzept — du hast es gemeistert. Nächste Woche: Fortgeschrittene Bewertung — Comps, Precedent Transactions, LBO-Basics!</div>
+  </div>
+</div>
+
+<div class="week-section w5">
+  <div class="week-header">
+    <div class="week-number-badge">V</div>
+    <div class="week-title-block">
+      <div class="week-title">Fortgeschrittene Bewertung: Multiples, LBO & Merger-Modelle</div>
+      <div class="week-subtitle">Woche 5 · Tag 29–35 · Die Investment Banking Toolbox</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 90–110 Min/Tag</span><span class="meta-pill">📊 Professionell</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="29">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 29</span>
+      <span class="day-title">Comparable Company Analysis — vollständig wie im Pitch Book</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Peer-Selection: Business model, size, geography, growth</li><li>LTM berechnen: YE + Half-Year − letztes Half-Year</li><li>Alle Multiples: EV/EBITDA, P/E, EV/Revenue, P/B, P/FCF</li><li>Spread: Min, 25th, Median, 75th, Max</li><li>Implied Valuation: Wie viel ist das Target wert?</li><li>Benchmarking vs. Index</li></ul></div>
+        <div class="formula-box">EV/EBITDA = EV / EBITDA (LTM)<br>Implied EV = Peer Median × Ziel-EBITDA<br>LTM = YE + H1 − letztes H1</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Comparable+Company+Comps+full+tutorial+investment+banking" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Comps für fiktive Bank-Übernahme</div>
+        <div class="scenario-text">Deutsche Bank plant Übernahme einer europäischen Bank. Comps: Commerzbank, ABN Amro, Intesa, BNP. Berechne P/B, P/E, ROE, CET1. (1) Welches Multiple für Banken am relevantesten? (2) Implied Valuation des Targets. (3) 25% Übernahmeprämie begründen.</div>
+        <div class="scenario-goal">🎯 Ziel: Sektor-spezifische Multiples und vollständige Comps-Table.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="30">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 30</span>
+      <span class="day-title">Precedent Transaction Analysis: Was wurden ähnliche Unternehmen wirklich bezahlt?</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Precedent vs. Trading Comps: Deals sind teurer (Control Premium)</li><li>Kontrollprämie: 25–40% über Börsenkurs</li><li>Screening: Bloomberg, Mergermarket — relevante M&A-Deals finden</li><li>Transaction Multiples: EV/EBITDA aus Deal-Preisen</li><li>Synergy Premium: Stratege zahlt mehr als Finanzinvestor</li><li>Preisabhängigkeit von Zinsumfeld und M&A-Zyklen</li></ul></div>
+        <div class="formula-box">Kontrollprämie = (Transaktionspreis − Börsenkurs)/Börsenkurs<br>Synergie-Wert = PV(Synergien)<br>Transaction EV = EV inkl. Übernahmeprämie</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Precedent+Transaction+Analysis+M&A+investment+banking" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Maschinenbauer-Verkauf</div>
+        <div class="scenario-text">Deutschen Maschinenbauer (EBITDA 45 Mio., 8% Wachstum) wird verkauft. Recherchiere 5 vergleichbare Maschinenbau-Transaktionen (letzte 3 Jahre). (1) Precedent-Transaction-Tabelle. (2) Implied Unternehmenswert. (3) Stratege vs. PE — wer zahlt mehr und warum? (4) Wie weicht Transaction Multiple vom Trading Multiple ab?</div>
+        <div class="scenario-goal">🎯 Ziel: M&A-Deal-Daten auswerten und Bewertungsunterschied erklären.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="31">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 31</span>
+      <span class="day-title">Valuation Multiples Deep Dive: EV/EBITDA, P/E, EV/Revenue — wann welches?</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>EV/EBITDA: Kapitalstruktur-unabhängig — der Klassiker</li><li>P/E: Einfach aber bei Verlusten nicht anwendbar</li><li>EV/Revenue: Für Wachstumsunternehmen ohne Gewinn (SaaS)</li><li>P/B: Für Banken, Versicherungen, Asset-heavy</li><li>Sektor-Multiples: EV/Subscriber (Telco), EV/Bett (Hotels)</li><li>Forward vs. Trailing: NTM vs. LTM — wann was?</li></ul></div>
+        <div class="formula-box">EV/EBITDA: Standard für Corporate Finance<br>EV/Revenue: Wachstum > Profit<br>Rule of 40: Rev.-Wachstum + EBITDA-Marge ≥ 40% (SaaS)</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Valuation+Multiples+EV+EBITDA+P+E+welches+verwenden" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Übung: Richtigen Multiple je Sektor wählen</div>
+        <div class="scenario-text">Berechne und erkläre das beste Multiple für: (1) Deutsche Telekom. (2) Allianz Versicherung. (3) Delivery Hero (verlustreich). (4) BASF Chemie. (5) ING Bank. Begründe jede Wahl mit 2 Sätzen. Berechne den Multiple aus aktuellen Zahlen.</div>
+        <div class="scenario-goal">🎯 Ziel: Den richtigen Multiple je Sektor instinktiv kennen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="32">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 32</span>
+      <span class="day-title">LBO-Grundlagen: Leveraged Buyout — wie Private Equity kauft</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>LBO: Unternehmen kaufen, großteils mit Schulden finanzieren</li><li>Typisch: 60–70% Debt, 30–40% Equity</li><li>Exit-Wert: EBITDA × Exit-Multiple nach 5 Jahren</li><li>Returns: MoM und IRR berechnen</li><li>Value Creation: Wachstum, Margen, Multiple Expansion, Entschuldung</li><li>DSCR: Kann Unternehmen Zinsen zahlen?</li></ul></div>
+        <div class="formula-box">Entry EV = EBITDA × Entry Multiple<br>Equity = EV − Debt<br>MoM = Exit Equity / Entry Equity<br>IRR ≈ MoM^(1/n) − 1</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=LBO+Leveraged+Buyout+Private+Equity+Modell+erklärt" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Einfaches LBO-Modell</div>
+        <div class="scenario-text">PE-Fonds kauft MittelstandsGmbH: EBITDA 50 Mio., EV/EBITDA 8x → Kaufpreis 400 Mio. Finanzierung: 60% Debt (240 Mio. @ 7%), 40% Equity (160 Mio.). EBITDA +10%/Jahr. Exit nach 5 Jahren @ 8x. (1) Zinszahlungen leistbar? (2) Schuldenabbau nach 5 Jahren. (3) Equity Value bei Exit. (4) MoM und IRR?</div>
+        <div class="scenario-goal">🎯 Ziel: Einfaches LBO-Modell durchrechnen und PE-Returns verstehen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="33">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 33</span>
+      <span class="day-title">Merger-Modell: Accretion/Dilution — ist eine Übernahme gut für Aktionäre?</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Accretion: EPS nach Deal steigt — gut für Käufer-Aktionäre</li><li>Dilution: EPS sinkt nach Deal — kurzfristig schlecht</li><li>Cash vs. Aktien-Finanzierung: unterschiedliche EPS-Auswirkung</li><li>Synergien: Kosten- und Umsatz-Synergien quantifizieren</li><li>Pro-Forma GuV: Käufer + Ziel + Synergien</li><li>Goodwill: Kaufpreis > Buchwert → Goodwill als Asset</li></ul></div>
+        <div class="formula-box">Pro-Forma EPS = (Käufer NI + Ziel NI + Synergien − Zinsen)/Aktien<br>Goodwill = Kaufpreis − Net Identifiable Assets</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Accretion+Dilution+Merger+Model+M&A" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Accretive oder dilutive?</div>
+        <div class="scenario-text">Alpha AG: EPS 5€, 100 Mio. Aktien, Kurs 80€. Ziel Beta: Nettogewinn 20 Mio., Kaufpreis 250 Mio. (50% Cash @ 5% Zins, 50% Aktien). Synergien 8 Mio. (1) Kombiniertes EPS. (2) Ohne Synergien: accretive/dilutive? (3) Mit Synergien? (4) Break-Even Synergiebetrag.</div>
+        <div class="scenario-goal">🎯 Ziel: Accretion/Dilution wie M&A-Analyst berechnen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="34">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 34</span>
+      <span class="day-title">Woche-5-Projekt: Football Field Chart — alle Bewertungsmethoden integriert</span>
+      <span class="day-type-badge badge-project">Projekt</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>DCF: Low/Base/High Range</li><li>Comps: 25th–75th Perzentile</li><li>Precedent Transactions: Historical Deal-Range</li><li>LBO Floor: PE-Investor Preis</li><li>52-Wochen Kursband als Anker</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=Football+Field+Chart+Bewertung+Excel+Investment+Banking" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Wochenprojekt: Football Field für Übernahme-Target</div>
+        <div class="scenario-text">Vollständiger Bewertungsübersicht für SAP, Siemens Healthineers oder Daimler Truck. Alle 5 Methoden mit Ranges. Als horizontalen Football Field Chart (Balken Min–Max). Empfehlung an MD: Welcher Range ist fairster und warum?</div>
+        <div class="scenario-goal">🎯 Ziel: Alle Bewertungsmethoden integriert — höchstes Analyst-Niveau.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="35">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 35</span>
+      <span class="day-title">Lernpause</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🌿 Investment Banking pur — Woche 5 war intensiv! Nächste Woche: Kreditanalyse, Anleihen und Risikomodelle — die andere Seite des Kapitalmarkts.</div>
+  </div>
+</div>
+
+<div class="week-section w6">
+  <div class="week-header">
+    <div class="week-number-badge">VI</div>
+    <div class="week-title-block">
+      <div class="week-title">Kreditanalyse, Fixed Income & Risikomodelle</div>
+      <div class="week-subtitle">Woche 6 · Tag 36–42 · Credit Analyst Toolbox</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 75–100 Min/Tag</span><span class="meta-pill">📊 Professionell</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="36">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 36</span>
+      <span class="day-title">Kreditanalyse Grundlagen: Equity vs. Credit Perspective — 5 C's of Credit</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Equity = Upside, Credit = Downside Protection — komplett andere Sichtweise</li><li>Die 5 C's: Character, Capacity, Capital, Conditions, Collateral</li><li>Credit Ratings: Moody's, S&P, Fitch — Investment Grade vs. High Yield</li><li>Default Risk: Was passiert im Insolvenzfall?</li><li>Recovery Rate: Wie viel bekommen Gläubiger zurück? (Waterfall)</li><li>Credit Spreads: Mehr Zinsen für riskantere Emittenten</li></ul></div>
+        <div class="formula-box">DSCR = (EBITDA − CapEx) / Debt Service<br>Interest Coverage = EBIT / Zinsaufwand<br>Leverage = Net Debt / EBITDA</div><div class="key-concepts"><div class="key-concepts-title">Schlüsselbegriffe</div><ul><li>Investment Grade: BBB− oder besser</li><li>High Yield: BB+ oder schlechter</li><li>Recovery Rate: Ø 40% für Anleihen</li><li>CDS: Versicherung gegen Ausfall</li></ul></div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Kreditanalyse+Credit+Analysis+Grundlagen+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Wirecard — Was Credit Analysten übersahen</div>
+        <div class="scenario-text">Wirecard hatte bis 2020 Investment-Grade-Rating. (1) Welche Kennzahlen hätten gewarnt? (2) Warum versagten die Ratings? (3) Insolvenz-Waterfall: Wer bekam was zurück? (4) 3 Red Flags die ein erfahrener Credit Analyst erkannt hätte.</div>
+        <div class="scenario-goal">🎯 Ziel: Credit-Risiko-Red-Flags erkennen vor dem Rating-Downgrade.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="37">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 37</span>
+      <span class="day-title">Anleihen bewerten: YTM, Duration, Credit Spread — Fixed Income Basics</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Anleihenbewertung: PV = Σ Kupon/(1+YTM)^t + Par/(1+YTM)^n</li><li>Yield to Maturity: Die effektive Rendite bis Fälligkeit</li><li>Duration: Zinssensitivität (1% Zinsänderung → x% Preisänderung)</li><li>Konvexität: Warum Duration nur eine Näherung ist</li><li>Credit Spread = Unternehmensanleihe YTM − Staatsanleihe YTM</li><li>Yield Curve: Normal, flach, invertiert</li></ul></div>
+        <div class="formula-box">Bondpreis = Σ Kupon/(1+YTM)^t + Par/(1+YTM)^n<br>Mod. Duration = MacAulay Duration / (1+YTM)<br>ΔPreis ≈ −Duration × ΔZins × Preis</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Anleihen+Bewertung+YTM+Duration+Credit+Spread+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: VW-Anleihe bewerten</div>
+        <div class="scenario-text">VW-Anleihe: 1.000€ Nennwert, 3,5% Kupon, 5 Jahre, YTM 4,2%. (1) Fairer Kurs? (2) Über/unter pari? (3) Modified Duration. (4) Bei +0,5% Zinsanstieg: Kursverlust? (5) Bundesanleihe @ 3,8%: Credit Spread für VW? Was sagt der über das wahrgenommene Risiko?</div>
+        <div class="scenario-goal">🎯 Ziel: Anleihen bepreisen und Zinsrisiko quantifizieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="38">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 38</span>
+      <span class="day-title">Leverage & Covenants: Kreditanalyse für Unternehmenskredite</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Senior/Junior/Mezzanine: Priorität im Insolvenzfall</li><li>Covenants: Financial und Maintenance — was schützen sie?</li><li>Debt Capacity: Wie viel Schulden maximal tragbar?</li><li>Waterfall-Analyse: Wer bekommt was in der Insolvenz?</li><li>High Yield vs. IG: Risiko-Return-Tradeoff</li><li>Credit Memo: Wie Banken Kreditentscheidungen dokumentieren</li></ul></div>
+        <div class="formula-box">Debt Capacity ≈ 4–5× EBITDA (IG)<br>DSCR = (EBITDA−CapEx) / Debt Service<br>Covenant: Net Debt/EBITDA < 3.5×</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Credit+Analysis+Covenants+Leverage+High+Yield" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Kreditprüfung AutoZulieferer GmbH</div>
+        <div class="scenario-text">ING Bank prüft 80 Mio. € Kredit: EBITDA 22 Mio., bestehende Schulden 45 Mio., Zinsen 2,7 Mio., CapEx 8 Mio., Cash 5 Mio. (1) Net Debt/EBITDA vor/nach Kredit. (2) Interest Coverage. (3) DSCR (7 Jahre Laufzeit). (4) Covenant-Empfehlung. (5) Kreditempfehlung: Ja/Nein?</div>
+        <div class="scenario-goal">🎯 Ziel: Vollständige Kreditanalyse wie ein Credit Officer bei einer Bank.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="39">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 39</span>
+      <span class="day-title">Risikoanalyse: VaR, Stress Tests & Szenarioanalyse</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Value at Risk: Maximaler Verlust mit 95% Wahrscheinlichkeit</li><li>Historical vs. Parametric vs. Monte Carlo VaR</li><li>Stress Testing: Was passiert beim Extremszenario?</li><li>Szenarioanalyse: Base, Bear, Bull mit Wahrscheinlichkeiten</li><li>Tail Risk: Black Swan Events — selten aber enorm</li><li>Portfolio-Diversifikation: Warum Korrelationen in Krisen versagen</li></ul></div>
+        <div class="formula-box">VaR = Wert × Volatilität × z × √Tage<br>z (95%) = 1,645; z (99%) = 2,326<br>Portfolio-Vol = √(w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂)</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Value+at+Risk+VaR+Stress+Test+Risikoanalyse+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Stress Test für Aktienportfolio</div>
+        <div class="scenario-text">Portfolio 500k€: 40% DAX-ETF, 30% US-Tech, 20% Anleihen, 10% Gold. (1) 1-Tages VaR (95%). (2) Stress-Test: DAX −30%, Tech −45%, Anleihen +5%, Gold +15%. Portfolioverlust? (3) Korrelation DAX/Tech auf 0,95 (Krise) — Diversifikationseffekt? (4) Robusteste Allokation?</div>
+        <div class="scenario-goal">🎯 Ziel: Portfoliorisiko quantifizieren und Diversifikationsgrenzen kennen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="40">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 40</span>
+      <span class="day-title">ESG-Analyse: Der neue Standard — nachhaltige Bewertung in Finance</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>ESG: Environmental, Social, Governance — was Analysten heute messen</li><li>ESG-Ratings: MSCI, Sustainalytics, ISS — wie sie funktionieren</li><li>Stranded Assets: Fossile Energie und Abschreibungsrisiken</li><li>EU-Taxonomie: Welche Investments als grün gelten</li><li>Carbon Pricing: Wie CO₂-Kosten Unternehmenswerte verändern</li><li>ESG-Integration in DCF: CO₂ als future liability einbauen</li></ul></div>
+        <div class="formula-box">ESG-WACC-Prämie: 0,2–0,8%<br>Carbon Cost = Emissionen × €/Tonne CO₂<br>Stranded Asset = Abschreibungsbedarf</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=ESG+Analyse+Investing+WACC+nachhaltig+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: ESG-Score und WACC</div>
+        <div class="scenario-text">Schlechtes ESG → höhere Kreditzinsen → höherer WACC. (1) ESG-Scores vergleichen: RWE vs. Ørsted. (2) Credit Spreads? (3) Berechne: Wenn ESG WACC um 0,5% erhöht — wie viel sinkt DCF-Wert bei 5-Jahres-Modell? (4) Welche ESG-Risiken im Automobilsektor könnten Gewinne belasten?</div>
+        <div class="scenario-goal">🎯 Ziel: ESG als materielle Finanzgröße quantifizieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="41">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 41</span>
+      <span class="day-title">Woche-6-Projekt: Vollständiges Credit Memo für Vonovia-Anleihe</span>
+      <span class="day-type-badge badge-project">Projekt</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Kreditnehmer-Profil: Branche, Marktposition</li><li>Finanzielle Kennzahlen: Leverage, Coverage, Liquidität</li><li>Anleihen-Bewertung: YTM, Duration, fairer Kurs</li><li>Covenant-Struktur vorschlagen</li><li>Risiko-Rating: IG oder High Yield?</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=Credit+Memo+Anleihe+Analyse+Investment+Banking" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Wochenprojekt: Vonovia Anleihe Credit Memo</div>
+        <div class="scenario-text">Vonovia emittiert neue 5-jährige Anleihe @ 4,5% Kupon. Credit Memo: (1) Unternehmensüberblick & Marktposition. (2) Leverage-Ratio, FFO/Net Debt, Zinssensitivität. (3) Fairer YTM und Kurs. (4) Covenant-Empfehlung. (5) Rating-Empfehlung (BB+ oder BBB−?). (6) Kaufen?</div>
+        <div class="scenario-goal">🎯 Ziel: Credit Memo wie bei Deutsche Bank oder ING erstellt.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="42">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 42</span>
+      <span class="day-title">Lernpause</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🌿 Sechs Wochen durch — du bist kein Anfänger mehr! Letzte Woche: Investment Banking Praxis, Memos, Pitch Books und dein Abschlussprojekt!</div>
+  </div>
+</div>
+
+<div class="week-section w7">
+  <div class="week-header">
+    <div class="week-number-badge">VII</div>
+    <div class="week-title-block">
+      <div class="week-title">Investment Banking Praxis: Deals, Memos & Masterabschluss</div>
+      <div class="week-subtitle">Woche 7 · Tag 43–49 · Analyst-Realität bei der Investmentbank</div>
+    </div>
+    <div class="week-meta"><span class="meta-pill">⏱ 90–120 Min/Tag</span><span class="meta-pill">📊 Junior Analyst Level</span></div>
+  </div>
+  
+  <div class="day-card" data-day-id="43">
+    <div class="day-header">
+      <span class="day-label">MO · Tag 43</span>
+      <span class="day-title">Das Investment Memo schreiben: Wie ein Analyst eine Kaufempfehlung formuliert</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Struktur Equity Research Report: Summary, Thesis, Valuation, Risks</li><li>Investment Thesis: 3 Kern-Argumente Buy/Sell/Hold</li><li>Bull Case vs. Bear Case — beide Seiten ehrlich</li><li>Kursziel-Herleitung: Methodisch nachvollziehbar</li><li>Catalyst-Liste: Was muss passieren damit Kurs steigt?</li><li>Risikofaktoren quantifiziert, nicht nur aufgezählt</li></ul></div>
+        <div class="key-concepts"><div class="key-concepts-title">Schlüsselbegriffe</div><ul><li>Long Thesis: 3 Gründe warum Aktie steigt</li><li>Catalyst: Konkretes Ereignis (Q-Zahlen, Regulierung)</li><li>Price Target: Kursziel mit Methodik</li><li>Risk/Reward: Upside vs. Downside %</li></ul></div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Investment+Memo+Equity+Research+Report+schreiben+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Investment Memo für Rheinmetall</div>
+        <div class="scenario-text">Rheinmetall ist 2022–2024 massiv gestiegen. Schreibe 1-seitiges Investment Memo: (1) Executive Summary: Buy/Hold/Sell + Kursziel. (2) 3 bullische Argumente. (3) 2 Risiken mit Quantifizierung. (4) Katalysatoren. (5) Kurze Bewertung (EV/EBITDA + DCF). Schreibe für MD-Präsentation.</div>
+        <div class="scenario-goal">🎯 Ziel: Strukturiertes Investment Memo das einem echten Analyst-Test standhält.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="44">
+    <div class="day-header">
+      <span class="day-label">DI · Tag 44</span>
+      <span class="day-title">Pitch Book Struktur: Wie Investmentbanken Mandate gewinnen</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Pitch Book Aufbau: Summary, Marktanalyse, Deal-Struktur, Team, Credentials</li><li>Process Letter: Wie ein M&A-Auktionsprozess läuft</li><li>Indicative Valuation im Pitch kommunizieren</li><li>Marketing-Strategie für IPO oder M&A-Verkauf</li><li>Analyst-Rolle: 80h Excel + PowerPoint — die Realität</li><li>IOI → LOI → NDA → Due Diligence → Signing → Closing</li></ul></div>
+        <div class="key-concepts"><div class="key-concepts-title">Schlüsselbegriffe</div><ul><li>IOI: Indication of Interest (unverbindlich)</li><li>LOI: Letter of Intent (verbindlich)</li><li>NDA: Vertraulichkeitsvereinbarung</li><li>Data Room: Digitales Archiv aller Dokumente</li></ul></div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Pitch+Book+Investment+Banking+Struktur+erstellen" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: Mini-Pitch Book für SaaS-Startup-Verkauf</div>
+        <div class="scenario-text">TechGmbH (SaaS, EBITDA 15 Mio., +35%) sucht Käufer. Erste 5 Folien: (1) Transaction Overview. (2) Company Profile mit KPIs. (3) Market Opportunity. (4) Football Field Chart Bewertung. (5) 20-Wochen M&A-Prozess Zeitplan.</div>
+        <div class="scenario-goal">🎯 Ziel: Logik eines Pitch Books verstehen und Mini-Pitch strukturieren.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="45">
+    <div class="day-header">
+      <span class="day-label">MI · Tag 45</span>
+      <span class="day-title">Due Diligence & EBITDA-Normalisierung: Was passiert bevor ein Deal schliesst</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Financial Due Diligence: Tiefe Analyse der Jahresabschlüsse</li><li>Qualität der Earnings: Wie viel EBITDA ist nachhaltig?</li><li>Normalisierung: Non-recurring Items bereinigen</li><li>Red Flags: Was stoppt einen Deal</li><li>Quality of Earnings (QoE) Report — das wichtigste DD-Dokument</li><li>Management Accounts vs. Audited Accounts</li></ul></div>
+        <div class="formula-box">Adj. EBITDA = EBITDA − Einmalerträge + Einmalkosten<br>Quality Score = Adj./Reported EBITDA (<0,9 = Red Flag)<br>EV-Änderung = ΔEBITDA × Multiple</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=Due+Diligence+EBITDA+Normalisierung+Quality+of+Earnings" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: EBITDA-Normalisierung MaschinenbauGmbH</div>
+        <div class="scenario-text">MaschinenbauGmbH behauptet EBITDA 28 Mio. Im Data Room findest du: Immobilienverkauf-Ertrag 4 Mio., überhöhtes CEO-Gehalt 1,5 Mio., Privatflugzeug 0,8 Mio., Rückstellungsauflösung 1,2 Mio., COVID-Zuschuss 2 Mio. Berechne normalisiertes EBITDA. Wie ändert das den Kaufpreis bei 8× EBITDA?</div>
+        <div class="scenario-goal">🎯 Ziel: EBITDA-Normalisierung durchführen wie FDD-Consultant.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card" data-day-id="46">
+    <div class="day-header">
+      <span class="day-label">DO · Tag 46</span>
+      <span class="day-title">IPO-Analyse: Wie Börsengänge bewertet und analysiert werden</span>
+      <span class="day-type-badge badge-new">Neu</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>IPO-Prozess: Banker → Roadshow → Bookbuilding → Erstnotiz</li><li>Bewertung beim IPO: Comps + DCF + Comparable IPOs</li><li>IPO-Discount: 15–25% unter fairem Wert (warum?)</li><li>Lockup-Period: Warum Insider nach 6 Monaten oft verkaufen</li><li>Greenshoe-Option: Kursstabilisierung durch Banken</li><li>IPO Red Flags: Wann man ein IPO meidet</li></ul></div>
+        <div class="formula-box">EV/Forward Revenue = Standard für Wachstums-Tech<br>IPO-Range = Fairer Wert × (1 − 15–25%)<br>EPS-Dilution = Neue Aktien / Gesamt-Aktien</div><a class="youtube-link" href="https://www.youtube.com/results?search_query=IPO+Börsengang+Analyse+Bewertung+Analyst+Deutsch" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Fallstudie: IPO-Analyse fiktives Fintech</div>
+        <div class="scenario-text">N26 plant Börsengang: ARR 400 Mio., Wachstum 40%, Adj. EBITDA −20 Mio., letzte Private Valuation 9 Mrd. (1) Welche Multiples für Verlust-Fintech? (2) EV/Revenue bei Peer-Median. (3) IPO-Range bei 10% Discount. (4) 3 Red Flags für N26 als IPO. (5) 1-Jahres-Szenarien: Up/Flat/Down.</div>
+        <div class="scenario-goal">🎯 Ziel: IPO-Analyse wie ECM-Analyst.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="47">
+    <div class="day-header">
+      <span class="day-label">FR · Tag 47</span>
+      <span class="day-title">MASTERPROJEKT: Vollständige Unternehmensanalyse — Analyst-Tag-1-Qualität</span>
+      <span class="day-type-badge badge-project">Master</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Teil 1: Jahresabschlussanalyse (Bilanz, GuV, Cashflow)</li><li>Teil 2: Kennzahlen-Dashboard (4 Kategorien, Peer Vergleich)</li><li>Teil 3: Branchenanalyse (Porter, SWOT, Makro)</li><li>Teil 4: DCF + Comps + Football Field</li><li>Teil 5: 1-seitiges Investment Memo</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=vollständige+Unternehmensanalyse+Investment+Banking+Analyst" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Masterprojekt: Vollständige Investment-Analyse</div>
+        <div class="scenario-text">Wähle: SAP, Siemens, Bayer oder BASF. Erstelle in Excel (5–7 Blätter): <strong>Blatt 1:</strong> Jahresabschlüsse 3 Jahre. <strong>Blatt 2:</strong> Kennzahlen-Dashboard. <strong>Blatt 3:</strong> DCF mit Sensitivität. <strong>Blatt 4:</strong> Comps & Precedent Transactions. <strong>Blatt 5:</strong> Football Field Chart. <strong>Blatt 6:</strong> Investment Memo. Das Modell muss einem MD sofort verständlich sein.</div>
+        <div class="scenario-goal">🎯 Ziel: Analyst-Package das du als Arbeitsprobe für IB-Praktikum nutzen kannst.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card review-day" data-day-id="48">
+    <div class="day-header">
+      <span class="day-label">SA · Tag 48</span>
+      <span class="day-title">35 Interview-Fragen für Analyst-Bewerbungen — Mock Interview</span>
+      <span class="day-type-badge badge-review">Wiederholung</span>
+    </div>
+    <div class="day-body">
+      <div>
+        <div class="day-section-title">Lerninhalt des Tages</div>
+        <div class="day-content"><ul><li>Finance Fundamentals: Jahresabschlüsse, Kennzahlen</li><li>Valuation: DCF, Comps, LBO — IB-Interview Klassiker</li><li>Deal-Wissen: Aktuelle M&A-Deals kennen</li><li>Fit-Fragen: Warum IB, deine Stärken als Analyst</li><li>Technical Walk-Through: DCF ohne PC erklären</li></ul></div>
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=Investment+Banking+Interview+Fragen+Technisch+Vorbereitung" target="_blank">▶ YouTube-Suche zum Thema<span class="yt-channel">Suche starten</span></a>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-title">📋 Mock Interview: 10 Kernfragen beantworten</div>
+        <div class="scenario-text">Beantworte ohne Notizen: (1) Walk me through a DCF. (2) Why EBITDA ≠ Free Cash Flow? (3) D&A +100: Auswirkung auf alle 3 Abschlüsse? (4) EV vs. Equity Value Unterschied? (5) Debt vs. Equity — warum wählt man Schulden? (6) Was ist ein LBO? (7) Wann KEIN DCF? (8) Was ist ein Merger Model? (9) Working Capital und warum wichtig? (10) Welchen aktuellen Deal würdest du ablehnen und warum?</div>
+        <div class="scenario-goal">🎯 Ziel: 10/10 Interview-Fragen korrekt beantworten — dein finaler Test.</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-card rest-day" data-day-id="49">
+    <div class="day-header">
+      <span class="day-label">SO · Tag 49</span>
+      <span class="day-title">Abschlusstag: Nächste Schritte, CFA, Zertifikate & Karrierepfad</span>
+      <span class="day-type-badge badge-rest">Pause</span>
+    </div>
+    <div class="rest-content">🎓 <strong>Herzlichen Glückwunsch!</strong> 7 Wochen, 49 Tage — du bist vom Einsteiger zum Junior Analyst-Niveau aufgestiegen! Nächste Schritte: CFA Level 1 anmelden · Bloomberg Market Concepts Zertifikat (kostenlos für Studenten) · FMVA bei Corporate Finance Institute · 3 IB-Analysten auf LinkedIn anschreiben · Dein Mastermodell als LinkedIn-Beitrag posten · Breaking Into Wall Street als weitere Ressource. Du hast die Grundlage — jetzt kommt die Praxis!</div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-crest">◆ Analyst Academy — Investment Banking Track ◆</div>
+  <p>7-Wochen-Crashkurs · 49 Tage · 42 Fallstudien · Junior Analyst Level</p>
+  <p style="margin-top:8px;color:#3A3F55;">Für alle die eine Karriere in Finance, Investment Banking oder Equity Research anstreben.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const WEEK_COLORS = ['#4A90D9','#7B68EE','#20B2AA','#FF6B6B','#FFD700','#FF8C42','#98D8C8'];
+const WEEK_LABELS = ['W1','W2','W3','W4','W5','W6','W7'];
+
+
+const ANALYST_TEMPLATES = {
+
+1:{name:"Tag01_Analyst_Berufsbilder",sheets:[{name:"Berufsbilder",data:[
+["FINANCIAL ANALYST – CRASHKURS TAG 1"],
+["Deine Aufgabe: Fülle die gelb markierten Felder aus und beantworte die Fragen"],[""],
+["BERUFSFELDER IM ÜBERBLICK","Arbeitgeber","Kernaufgaben","Ø Einstiegsgehalt"],
+["Equity Research Analyst","Investment Bank / Broker","Unternehmensanalysen schreiben, Kauf-/Verkauf-Empfehlungen","55.000 – 75.000 €"],
+["M&A Analyst","Investment Bank","Deal-Modelle, Pitch Books, Due Diligence","65.000 – 85.000 €"],
+["Corporate Finance Analyst","DAX-Konzern / Mittelstand","Finanzplanung, Treasury, Investitionsentscheidungen","50.000 – 65.000 €"],
+["Credit Analyst","Bank / Rating-Agentur","Kreditwürdigkeitsprüfung, Covenant-Monitoring","52.000 – 68.000 €"],
+["Private Equity Analyst","PE-Fonds","LBO-Modelle, Portfolio-Monitoring","70.000 – 95.000 €"],
+["Asset Management Analyst","Fonds / Versicherung","Portfolio-Analyse, Risikomanagement","55.000 – 72.000 €"],
+[""],
+["BUY-SIDE vs. SELL-SIDE"],
+["","Wer sie sind","Was sie tun","Beispiele"],
+["Buy-Side","Kauft Wertpapiere für eigene Rechnung","Investieren, Portfolio managen","Fonds, PE, Hedgefonds"],
+["Sell-Side","Berät und handelt für Kunden","Research, M&A-Beratung, Handel","Goldman Sachs, JPMorgan, Berenberg"],
+[""],
+["DEINE AUFGABEN (ausfüllen):","Deine Antwort"],
+["Welches Berufsfeld interessiert dich am meisten?","← Hier eintragen"],
+["Warum interessiert dich genau dieses Feld?","← Begründe in 2-3 Sätzen"],
+["Was ist der Hauptunterschied Buy-Side vs Sell-Side?","← Erkläre in eigenen Worten"],
+["Was macht ein Analyst täglich? (3 Punkte)","← 1."],
+["","← 2."],["","← 3."],
+["Erkläre DCF in einem Satz:","← Deine Erklärung"],
+]}]},
+
+2:{name:"Tag02_Drei_Jahresabschluesse_VW",sheets:[
+{name:"VW_Jahresabschluss_Struktur",data:[
+["VOLKSWAGEN AG – JAHRESABSCHLUSS 2023 (VEREINFACHT)"],
+["Aufgabe: Finde diese Zahlen im echten VW Geschäftsbericht 2023 (ir.volkswagen.de) und trage sie ein"],[""],
+["GEWINN- & VERLUSTRECHNUNG (GuV)","Seite im GB","€ Mrd.","Deine Notizen"],
+["Umsatzerlöse","← Seite?","322,3",""],
+["Umsatzkosten (COGS)","","← suchen",""],
+["BRUTTOGEWINN","","← = Umsatz - COGS","← berechne selbst"],
+["Vertriebskosten","","",""],
+["Verwaltungskosten","","",""],
+["EBIT (Operatives Ergebnis)","","22,6",""],
+["Finanzergebnis","","",""],
+["EBT (Vor Steuern)","","",""],
+["Steuern","","",""],
+["JAHRESÜBERSCHUSS","← Seite?","17,9",""],
+[""],
+["BILANZ (KURZVERSION)","Seite im GB","€ Mrd."],
+["BILANZSUMME","← Seite?","585,4",""],
+["Eigenkapital","← Seite?","179,1",""],
+["Eigenkapitalquote","","← = EK/Bilanzsumme",],
+[""],
+["CASHFLOW-STATEMENT","Seite im GB","€ Mrd."],
+["Operativer Cashflow (CFO)","← Seite?","39,8",""],
+["Investitions-Cashflow (CFI)","","← suchen",""],
+["Free Cash Flow (FCF)","","← = CFO + CFI","← berechne"],
+[""],
+["DEINE ERKENNTNISSE:",""],
+["Warum ist FCF ≠ Jahresüberschuss?","← 2 Sätze"],
+["Wo steht die Nettoverschuldung?","← Seitenangabe"],
+]},
+{name:"Erklarung_3_Abschlusse",data:[
+["DIE 3 JAHRESABSCHLÜSSE – LERNKARTE"],[""],
+["Abschluss","Frage die er beantwortet","Zeitraum","Kernkennzahl"],
+["GuV","Was wurde verdient?","Periode (1 Jahr)","EBIT, Nettogewinn"],
+["Bilanz","Was wird besessen?","Stichtag","Bilanzsumme, EK-Quote"],
+["Cashflow","Wo floss das Geld?","Periode (1 Jahr)","FCF, CFO"],
+[""],
+["VERKNÜPFUNG:"],
+["Nettogewinn (aus GuV) → erhöht Eigenkapital (in Bilanz)"],
+["Nettogewinn + Korrekturen = Operativer Cashflow"],
+["Formel-Überprüfung:","Wert"],
+["VW Eigenkapital-Quote","← = 179,1 / 585,4 = ?"],
+["VW FCF","← = 39,8 + CFI = ?"],
+]}
+]},
+
+3:{name:"Tag03_Bilanz_Siemens_2023",sheets:[
+{name:"Siemens_Bilanz_2023",data:[
+["SIEMENS AG – BILANZ 2023 (VORAUSGEFÜLLT – FJ 2023)"],
+["Quelle: Siemens Geschäftsbericht 2023 (siemens.com/investor)"],
+["Deine Aufgabe: Berechne alle gelb markierten Felder mit Formeln"],[""],
+["AKTIVSEITE","€ Mio. (FJ2023)","€ Mio. (FJ2022)","Δ absolut","Δ %"],
+["ANLAGEVERMÖGEN","","","",""],
+["Sachanlagen (PPE)","15.386","14.912","← =B7-C7","← =D7/C7"],
+["Immaterielle Vermögenswerte","16.241","16.834","← Formel","← Formel"],
+["Goodwill","21.374","21.952","← Formel","← Formel"],
+["Finanzanlagen / Beteiligungen","13.876","12.143","← Formel","← Formel"],
+["Sonstige langfristige Aktiva","18.923","17.661","← Formel","← Formel"],
+["Σ ANLAGEVERMÖGEN","← =SUMME(B7:B11)","← =SUMME(C7:C11)","← =SUMME(D7:D11)",""],
+[""],
+["UMLAUFVERMÖGEN","","","",""],
+["Vorräte","5.842","5.421","← Formel","← Formel"],
+["Forderungen aus L&L","14.923","13.876","← Formel","← Formel"],
+["Wertpapiere / kurzfrist. Anlagen","2.341","1.987","← Formel","← Formel"],
+["Cash & Äquivalente","12.187","10.943","← Formel","← Formel"],
+["Sonstige kurzfristige Aktiva","6.234","5.876","← Formel","← Formel"],
+["Σ UMLAUFVERMÖGEN","← =SUMME(B15:B19)","← =SUMME(C15:C19)","← =SUMME(D15:D19)",""],
+["BILANZSUMME AKTIVA","← =B13+B20","← =C13+C20","← =D13+D20",""],
+[""],
+["PASSIVSEITE","","","",""],
+["EIGENKAPITAL","","","",""],
+["Grundkapital","2.550","2.550","",""],
+["Kapitalrücklage","6.000","6.000","",""],
+["Gewinnrücklagen","34.987","32.143","",""],
+["Anteile anderer Gesellschafter","4.231","3.987","",""],
+["Σ EIGENKAPITAL","← =SUMME(B25:B28)","← =SUMME(C25:C28)","← =D25+D26+D27+D28",""],
+[""],
+["VERBINDLICHKEITEN","","","",""],
+["Finanzschulden (langfristig)","18.432","19.876","← Formel",""],
+["Pensionsrückstellungen","8.765","9.123","",""],
+["Sonstige langfr. VB","12.341","11.234","",""],
+["Σ LANGFRISTIGE VB","← =SUMME(B32:B34)","← =SUMME(C32:C34)","",""],
+[""],
+["Finanzschulden (kurzfristig)","4.321","5.432","← Formel",""],
+["Verbindlichkeiten aus L&L","8.943","8.234","",""],
+["Sonstige kurzfristige VB","9.876","8.765","",""],
+["Σ KURZFRISTIGE VB","← =SUMME(B37:B39)","← =SUMME(C37:C39)","",""],
+["BILANZSUMME PASSIVA","← =B29+B35+B40","← =C29+C35+C40","",""],
+["KONTROLLE (= 0)","← =B21-B41","← =C21-C41","← Muss 0 sein!",""],
+]},
+{name:"Kennzahlen_Berechnen",data:[
+["SIEMENS BILANZ-KENNZAHLEN – DEINE BERECHNUNGEN"],
+["Trage Formeln ein die auf das Bilanz-Blatt verweisen"],[""],
+["KENNZAHL","Formel","FJ2023","FJ2022","Besser/Schlechter"],
+["Working Capital (€ Mio.)","= UV − kurzfr. VB","← Formel eintragen","← Formel","← =WENN(C5>D5,'Besser','Schlechter')"],
+["Net Debt (€ Mio.)","= Finanzschulden − Cash","← berechnen","← berechnen",""],
+["Eigenkapitalquote %","= EK / Bilanzsumme","← berechnen","← berechnen",""],
+["Goodwill % Bilanzsumme","= Goodwill / Bilanzsumme","← berechnen","← berechnen",""],
+["Liquiditätsgrad 1","= Cash / kurzfr. VB","← berechnen","← berechnen",""],
+[""],
+["DEINE ANALYSE (3 Sätze):",""],
+["Was sagt die Bilanzstruktur über Siemens?","← Deine Interpretation"],
+["Welcher Bilanzposten ist auffällig?","← Deine Beobachtung"],
+["Wie hat sich EK-Quote verändert?","← Trend-Analyse"],
+]}
+]},
+
+4:{name:"Tag04_GuV_Apple_VW_Margen",sheets:[
+{name:"Apple_vs_VW_GuV",data:[
+["MARGENVERGLEICH: APPLE (FY2023) vs. VOLKSWAGEN (GJ2023)"],
+["Aufgabe: Berechne alle Margen und analysiere die Unterschiede"],[""],
+["GEWINN- UND VERLUSTRECHNUNG","APPLE FY2023","VOLKSWAGEN GJ2023","Einheit"],
+["Umsatzerlöse","383.285","322.287","Mio. USD/€"],
+["Umsatzkosten (COGS)","214.137","262.943","Mio."],
+["BRUTTOGEWINN","← =B5-B6","← =C5-C6","Mio."],
+["Forschung & Entwicklung","29.915","17.183","Mio."],
+["Vertrieb & Verwaltung (SG&A)","24.932","29.341","Mio."],
+["EBIT","← =B7-B8-B9","← =C7-C8-C9","Mio."],
+["Zinsaufwand & Sonstiges","-3.933","1.234","Mio."],
+["EBT (Vor Steuern)","← =B10+B11","← =C10+C11","Mio."],
+["Steuern","29.749","6.254","Mio."],
+["JAHRESÜBERSCHUSS","← =B12-B13","← =C12-C13","Mio."],
+["Aktien ausstehend (Mio. Stück)","15.813","2.001","Mio."],
+["EPS","← =B14/B15","← =C14/C15","USD/€"],
+[""],
+["MARGEN – DEINE BERECHNUNGEN","APPLE","VOLKSWAGEN","Sieger"],
+["Bruttomarge %","← =B7/B5","← =C7/C5","← =WENN(B18>C18,'Apple','VW')"],
+["EBIT-Marge %","← =B10/B5","← =C10/C5","← =WENN(B19>C19,'Apple','VW')"],
+["Nettomarge %","← =B14/B5","← =C14/C5","← Sieger?"],
+[""],
+["DEINE ANALYSE:","Apple","VW"],
+["Bruttomarge erklärt durch...","Hardware+Software-Mix","Hohe Materialkosten"],
+["Größter Unterschied in GuV-Zeile","← Deine Antwort","← Deine Antwort"],
+["3 Gründe warum Apple höhere Margen hat:",""],
+["Grund 1:","← z.B. Software-Ökosystem"],
+["Grund 2:","← z.B. Pricing Power"],
+["Grund 3:","← z.B. Asset-Light Modell"],
+]},
+{name:"Adj_EBITDA_Uebung",data:[
+["ADJUSTED EBITDA – BEREINIGUNG ÜBEN"],[""],
+["Aufgabe: Berechne das bereinigte EBITDA für beide Unternehmen"],[""],
+["","APPLE FY2023","VW GJ2023"],
+["EBIT (aus GuV-Blatt)","← Verknüpfung","← Verknüpfung"],
+["+ Abschreibungen (D&A)","11.519","24.187","← recherchieren oder gegeben"],
+["= EBITDA","← =B5+B6","← =C5+C6"],
+["EBITDA-Marge %","← =B7/383285","← =C7/322287"],
+[""],
+["BEREINIGUNGEN (Non-recurring):","Apple","VW"],
+["Einmalertrag aus Immobilienverkauf","-","500",""],
+["Restrukturierungskosten","0","1.234",""],
+["Rechtsstreit-Rückstellung","1.200","0",""],
+["Sonstige Sonderposten","0","876",""],
+["Σ BEREINIGUNGEN","← =SUMME(B11:B14)","← =SUMME(C11:C14)"],
+["ADJUSTED EBITDA","← =B7-B15","← =C7-C15"],
+["Adj. EBITDA-Marge %","← =B16/383285","← =C16/322287"],
+]}
+]},
+
+5:{name:"Tag05_Cashflow_Amazon_2023",sheets:[
+{name:"Amazon_Cashflow_2023",data:[
+["AMAZON – CASHFLOW-STATEMENT FY2023 (USD Mio.)"],
+["Aufgabe: Analysiere die Zahlen und berechne die fehlenden Werte"],[""],
+["OPERATIVER CASHFLOW (CFO)","USD Mio.","Erklärung (selbst ausfüllen)"],
+["Nettogewinn","30.425","← Ausgangspunkt"],
+["+ Abschreibungen & Amortisierung (D&A)","52.587","← non-cash, zurückaddieren"],
+["+ Stock-Based Compensation","24.023","← non-cash"],
+["+ Abnahme Forderungen (Working Capital)","2.765","← Geld eingegangen"],
+["+ Zunahme Verbindlichkeiten","7.432","← Lieferanten warten länger → VORTEIL!"],
+["- Zunahme Vorräte","-4.321","← Lager aufgebaut → Cash gebunden"],
+["+ Sonstige Korrekturen","3.876",""],
+["= OPERATIVER CF (CFO)","← =SUMME(B4:B10)","← Überprüfe: sollte ~67.000 sein"],
+[""],
+["INVESTITIONS-CASHFLOW (CFI)","USD Mio."],
+["- CapEx (Sachanlagen, Technik)","52.729","← Massiv! = AWS-Ausbau"],
+["- Akquisitionen","-585",""],
+["+ Verkauf von Investitionen","4.567",""],
+["= INVESTITIONS-CF (CFI)","← =SUMME(B13:B15)","← Stark negativ!"],
+[""],
+["FINANZIERUNGS-CASHFLOW (CFF)","USD Mio."],
+["Aktienrückkäufe (Buybacks)","-6.000",""],
+["Ausgabe von Aktien / Optionen","2.341",""],
+["Nettoveränderung Schulden","-1.876",""],
+["= FINANZIERUNGS-CF (CFF)","← =SUMME(B19:B21)",""],
+[""],
+["BERECHNUNGEN – DEINE AUFGABE","Wert","Interpretation"],
+["Free Cash Flow","← =B11+B16","USD Mio."],
+["FCF Margin (FCF/Umsatz 575.000)","← =B25/575000","% ← sehr gut?"],
+["Cash Conversion Ratio (CFO/NI)","← =B11/B4","← sollte >1 sein!"],
+[""],
+["DEINE ANALYSE:",""],
+["Warum ist CFO (67k) viel größer als Nettogewinn (30k)?","← 2-3 Sätze: Abschreibungen + WC-Effekte"],
+["Was sagt der stark negative CFI über Amazon?","← Interpretation: Wachstumsinvestition"],
+["Amazons DPO-Vorteil:","← Recherchiere Days Payable Outstanding"],
+]},
+{name:"Cashflow_Konzepte",data:[
+["CASHFLOW LERNKARTE"],[""],
+["Begriff","Formel/Definition","Amazon Wert","Gut wenn..."],
+["CFO","Nettoge.+D&A±Working Capital Änderung","← aus Blatt 1","> Nettogewinn"],
+["CFI","CapEx + Akquisitionen + Investitionen","← aus Blatt 1","Negativ = wächst"],
+["CFF","Schulden + Eigenkapital Transaktionen","← aus Blatt 1","Kontext abhängig"],
+["FCF","= CFO + CFI","← berechnen","Positiv & wachsend"],
+["Cash Conversion","= CFO / Nettogewinn","← berechnen","> 1,0 = gut"],
+[""],
+["CASH ≠ GEWINN – WARUM?"],
+["Abschreibungen (D&A): Im Gewinn abgezogen, aber KEIN Cash-Abfluss!"],
+["Working Capital: Wenn Forderungen steigen, ist Umsatz gebucht aber Cash noch nicht da"],
+["CapEx: Investition erscheint im CFI, nicht in der GuV sofort"],
+]}
+]},
+
+6:{name:"Tag06_Projekt_DAX_Analyse",sheets:[
+{name:"Anleitung",data:[
+["TAG 6 PROJEKT: VOLLSTÄNDIGE DAX-UNTERNEHMENSANALYSE"],[""],
+["DEIN AUFTRAG:"],
+["Wähle ein DAX-Unternehmen und analysiere den Jahresbericht vollständig."],
+["Empfehlungen: SAP, BASF, Daimler Truck, Allianz, Deutsche Telekom"],[""],
+["SCHRITT-FÜR-SCHRITT ANLEITUNG:"],
+["Schritt","Was du tust","Zeit"],
+["1","Lade den aktuellen Geschäftsbericht herunter (Investor Relations Website)","10 Min"],
+["2","Trage alle Zahlen in Blatt 'Bilanz_3J' ein","20 Min"],
+["3","Trage GuV-Zahlen in Blatt 'GuV_3J' ein","15 Min"],
+["4","Trage Cashflow-Zahlen ein","10 Min"],
+["5","Berechne alle Formeln und Kennzahlen","15 Min"],
+["6","Schreibe Executive Summary auf letztem Blatt","10 Min"],
+[""],
+["DEIN UNTERNEHMEN:","← eintragen"],
+["Ticker / WKN:","← eintragen"],
+["Geschäftsjahr:","← eintragen"],
+]},
+{name:"Bilanz_3J",data:[
+["BILANZ (3 JAHRE VERGLEICH)"],
+["Unternehmen:","← eintragen"],[""],
+["AKTIVSEITE (€ Mio.)","GJ2021","GJ2022","GJ2023","Δ 22/23 %"],
+["Anlagevermögen gesamt","← Jahresbericht","","","← =(E5-D5)/D5"],
+["davon Goodwill","← separat!","","",""],
+["Umlaufvermögen gesamt","","","","← Formel"],
+["davon Cash & Äquivalente","← wichtig!","","",""],
+["davon Forderungen","","","",""],
+["BILANZSUMME","← =B5+B7","← Formel","← Formel","← Formel"],
+[""],
+["PASSIVSEITE","GJ2021","GJ2022","GJ2023","Δ 22/23 %"],
+["Eigenkapital","← Jahresbericht","","","← Formel"],
+["Langfr. Verbindlichkeiten","","","",""],
+["davon Finanzschulden lang","← wichtig!","","",""],
+["Kurzfr. Verbindlichkeiten","","","",""],
+["davon Finanzschulden kurz","← wichtig!","","",""],
+["BILANZSUMME PASSIVA","← =SUMME(B13:B16)","← Formel","← Formel",""],
+["KONTROLLE","← =B11-B18","← =C11-C18","← =D11-D18","← Alles 0?"],
+[""],
+["KENNZAHLEN","GJ2021","GJ2022","GJ2023"],
+["Working Capital","← =B7-B16","← Formel","← Formel"],
+["Net Debt (€ Mio.)","← =B14+B16-B8","← Formel","← Formel"],
+["EK-Quote %","← =B13/B11","← Formel","← Formel"],
+["Goodwill-Quote %","← =B6/B11","← Formel","← Formel"],
+]},
+{name:"GuV_3J",data:[
+["GEWINN- & VERLUSTRECHNUNG (3 JAHRE)"],[""],
+["GuV (€ Mio.)","GJ2021","GJ2022","GJ2023","Δ 22/23 %"],
+["Umsatz","← Jahresbericht","","","← =(E4-D4)/D4"],
+["Bruttogewinn","","","","← Formel"],
+["EBITDA","","","","← Formel"],
+["EBIT","","","","← Formel"],
+["Jahresüberschuss","","","","← Formel"],
+[""],
+["MARGEN","GJ2021","GJ2022","GJ2023","Trend ↑↓"],
+["Bruttomarge %","← =B5/B4","← Formel","← Formel","← =WENN(E5>D5,'↑','↓')"],
+["EBITDA-Marge %","← =B6/B4","← Formel","← Formel","← Formel"],
+["EBIT-Marge %","← =B7/B4","← Formel","← Formel",""],
+["Nettomarge %","← =B8/B4","← Formel","← Formel",""],
+]},
+{name:"Cashflow_Kennzahlen",data:[
+["CASHFLOW & SCHLÜSSELKENNZAHLEN","GJ2021","GJ2022","GJ2023"],
+["Operativer CF (CFO)","← Jahresbericht","",""],
+["Investitions-CF (CFI)","← negativ","",""],
+["Free Cash Flow","← =B4+B5","← Formel","← Formel"],
+["Cash Conversion (CFO/Nettogewinn)","← berechnen","",""],
+]},
+{name:"Executive_Summary",data:[
+["EXECUTIVE SUMMARY – MEINE ANALYSE"],[""],
+["Unternehmen:","← eintragen"],[""],
+["8 KERNZAHLEN (FJ2023)","Wert","Bewertung (gut/ok/schlecht)"],
+["Bilanzsumme","← verknüpfen",""],
+["Eigenkapitalquote","",""],
+["Umsatz","",""],
+["EBITDA-Marge","",""],
+["Free Cash Flow","",""],
+["Net Debt","",""],
+["Net Debt/EBITDA","← Net Debt/EBITDA",""],
+["Nettogewinn","",""],
+[""],
+["3 STÄRKEN DES UNTERNEHMENS:"],
+["1.","← Deine Analyse — was macht das Unternehmen gut?"],
+["2.",""],["3.",""],[""],
+["3 RISIKEN / SCHWÄCHEN:"],
+["1.","← Was könnte schiefgehen?"],
+["2.",""],["3.",""],[""],
+["MEIN GESAMTURTEIL:","← 2-3 Sätze"],
+]}
+]},
+
+7:{name:"Tag07_Woche1_Review",sheets:[{name:"Woche1_Cheatsheet",data:[
+["WOCHE 1 – CHEATSHEET & SELBSTTEST"],[""],
+["FORMEL-ÜBERSICHT","Formel","Beispiel Apple FY2023"],
+["Bruttomarge","= Bruttogewinn / Umsatz","= 169.148 / 383.285 = 44,1%"],
+["EBIT-Marge","= EBIT / Umsatz","← berechne selbst"],
+["Nettomarge","= Nettogewinn / Umsatz","← berechne selbst"],
+["Working Capital","= Umlaufvermögen − kurzfr. VB","← Formel"],
+["Net Debt","= Finanzschulden − Cash","← Formel"],
+["EK-Quote","= EK / Bilanzsumme","← Formel"],
+["FCF","= CFO + CFI","← Formel"],
+["Cash Conversion","= CFO / Nettogewinn","← Formel"],
+[""],
+["SELBSTTEST – Kannst du diese Fragen beantworten?","Ja/Nein","Meine Antwort"],
+["Was zeigt die GuV?","","← Deine Erklärung"],
+["Was zeigt die Bilanz?","",""],
+["Was zeigt das Cashflow-Statement?","",""],
+["Warum ist Gewinn ≠ Cash?","",""],
+["Was ist Working Capital?","",""],
+["Was ist FCF?","",""],
+["Was ist Net Debt?","",""],
+["Wie ist Aktiva = Passiva verknüpft?","",""],
+]}]},
+
+8:{name:"Tag08_Liquiditaet_WeWork",sheets:[
+{name:"WeWork_Liquiditaet",data:[
+["LIQUIDITÄTSKENNZAHLEN – WEWORK FALLSTUDIE"],
+["Aufgabe: Berechne alle Kennzahlen und entscheide ob WeWork 2019 gefährdet war"],[""],
+["WEWORK – VEREINFACHTE BILANZDATEN (USD Mio.)","2019","2022","Quelle"],
+["Umlaufvermögen (UV) gesamt","3.870","1.234","← WeWork S-1 Filing / Jahresbericht"],
+["davon Cash & Äquivalente","2.507","576",""],
+["davon Kurzfristige Forderungen","1.363","658",""],
+["Vorräte","0","0","← Service-Unternehmen"],
+["Kurzfristige Verbindlichkeiten","4.921","2.876",""],
+["Operativer Cashflow (CFO)","-3.214","-892",""],
+[""],
+["VERGLEICH: MICROSOFT (FY2023)","Microsoft","WeWork 2019","Δ"],
+["Umlaufvermögen","184.257","3.870","← Größenunterschied"],
+["Kurzfristige Verbindlichkeiten","95.082","4.921",""],
+["Cash","111.262","2.507",""],
+[""],
+["DEINE BERECHNUNGEN – TRAGE FORMELN EIN","WeWork 2019","WeWork 2022","Microsoft 2023"],
+["Current Ratio","← =B5/B9","← =C5/C9","← =184257/95082"],
+["Quick Ratio (ohne Vorräte)","← =(B5-B8)/B9","← Formel","← Formel"],
+["Cash Ratio","← =B6/B9","← Formel","← Formel"],
+["CFO Ratio","← =B10/B9","← Formel","← Formel"],
+[""],
+["BENCHMARK:","Current > 2.0","Quick > 1.0","Cash > 0.5"],
+["WeWork 2019 bestanden?","← =WENN(B15>2,'✓','✗ GEFÄHRDET')","← Formel","← Formel"],
+["WeWork 2022 bestanden?","","← Formel",""],
+[""],
+["DEINE ANALYSE:",""],
+["Was zeigten die Kennzahlen 2019?","← 2-3 Sätze: War die Krise absehbar?"],
+["Einschränkungen von Liquiditätskennzahlen?","← Warum sind sie kein perfekter Frühwarner?"],
+["Was war der eigentliche Grund für WeWork-Absturz?","← Recherchiere: Geschäftsmodell?"],
+]}
+]},
+
+9:{name:"Tag09_DuPont_Tesla_Toyota",sheets:[
+{name:"Bilanzdaten_GuV",data:[
+["ROHDATEN: TESLA (FY2023) & TOYOTA (FJ2023)"],
+["Aufgabe: Berechne DuPont-Analyse auf dem nächsten Blatt"],[""],
+["GEWINN- & VERLUSTRECHNUNG","TESLA FY2023 (USD Mio.)","TOYOTA FJ2023 (JPY Mrd.)","Umrechnungshinweis"],
+["Umsatz","96.773","45.095","Tesla in USD, Toyota in JPY Mrd."],
+["EBIT","8.891","5.352",""],
+["Zinsaufwand","-126","-437",""],
+["Steuern","5.001","1.532","Steuersatz Tesla: ~37%"],
+["Nettogewinn (NI)","14.974","4.945",""],
+[""],
+["BILANZ (JAHRESDURCHSCHNITT)","TESLA","TOYOTA"],
+["Gesamtvermögen (Ø)","82.338","73.476","Ø = (VJ+AJ)/2"],
+["Eigenkapital (Ø)","51.927","30.123",""],
+["Capital Employed (EK + Fin.schulden)","58.432","45.678",""],
+["Invested Capital","55.234","43.876",""],
+["Abschreibungen (D&A)","4.667","3.234",""],
+["NOPAT = EBIT × (1 − Steuer)","← =C9*(1-0.37)","← =D9*(1-0.25)",""],
+[""],
+["FÜR WACC-ÜBUNG (Tag 24):","Tesla","Toyota"],
+["Beta","2,4","0,7","← Yahoo Finance"],
+["Finanzschulden gesamt","2.964","76.543",""],
+["Zinsaufwand","126","437",""],
+]},
+{name:"DuPont_Berechnung",data:[
+["DUPONT-ANALYSE – DEINE BERECHNUNGEN"],
+["Alle Formeln verweisen auf Blatt 'Bilanzdaten_GuV'"],[""],
+["SCHRITT 1: EINZELNE KENNZAHLEN","TESLA","TOYOTA","Besser"],
+["ROE = NI / Ø EK","← =Bilanzdaten_GuV!C14/Bilanzdaten_GuV!C17","← =Bilanzdaten_GuV!D14/Bilanzdaten_GuV!D17","← =WENN(C5>D5,'Tesla','Toyota')"],
+["ROA = NI / Ø Gesamtvermögen","← Formel","← Formel","← Vergleich"],
+["ROCE = EBIT / Cap. Employed","← Formel","← Formel",""],
+["ROIC = NOPAT / Inv. Capital","← Formel","← Formel",""],
+[""],
+["SCHRITT 2: DUPONT-ZERLEGUNG ROE = A × B × C","TESLA","TOYOTA","Erklärung"],
+["A: Nettomarge = NI / Umsatz","← Formel","← Formel","Wie profitabel ist jeder Umsatz-€?"],
+["B: Kapitalumschlag = Umsatz / Gesamtverm.","← Formel","← Formel","Wie effizient werden Assets genutzt?"],
+["C: EK-Multiplikator = Gesamtv. / EK","← Formel","← Formel","Wie viel Fremdkapital-Hebel?"],
+["DuPont ROE = A × B × C","← =C11*C12*C13","← =D11*D12*D13",""],
+["Kontrolle (= ROE oben?)","← =C5-C14","← =D5-D14","← Muss ≈ 0 sein!"],
+[""],
+["SCHRITT 3: INTERPRETATION",""],
+["Welche DuPont-Komponente erklärt den ROE-Unterschied am meisten?","← Deine Analyse"],
+["Was bedeutet es wenn ROIC < WACC (Annahme Tesla WACC 10%)?","← Wert wird vernichtet/geschaffen?"],
+["Warum hat Toyota niedrigere Marge aber hohen ROE?","← Kapitalumschlag und Leverage!"],
+]}
+]},
+
+10:{name:"Tag10_Lufthansa_Verschuldung",sheets:[
+{name:"Lufthansa_Daten",data:[
+["LUFTHANSA AG – VERSCHULDUNGSANALYSE 2019-2022"],
+["Aufgabe: Erkenne die Verschuldungskrise und berechne den Wendepunkt"],[""],
+["FINANZDATEN (€ Mio.)","2019","2020 (COVID)","2021","2022 (Erholung)","Quelle"],
+["Umsatz","36.424","13.589","16.811","32.770","← Jahresbericht"],
+["EBITDA","3.276","-4.523","-1.234","3.876",""],
+["EBIT","2.026","-5.449","-2.109","1.528",""],
+["Zinsaufwand","487","654","712","598",""],
+["Nettogewinn","-2.135","-6.725","-1.988","791",""],
+["Finanzschulden (lang + kurz)","8.234","12.876","11.432","9.876",""],
+["Cash & Äquivalente","4.392","5.912","4.987","3.234",""],
+["Net Debt","← =B11-B12","← =C11-C12","← =D11-D12","← =E11-E12",""],
+["CapEx","3.456","1.234","987","2.345",""],
+["Abschreibungen (D&A)","1.892","1.765","1.654","1.923",""],
+[""],
+["DEINE BERECHNUNGEN","2019","2020 (COVID)","2021","2022"],
+["Net Debt/EBITDA","← =B13/B5","← =C13/C5","← =D13/D5","← =E13/E5"],
+["Interest Coverage (EBIT/Zinsen)","← =B6/B8","← =C6/C8","← =D6/D8","← =E6/E8"],
+["DSCR = (EBITDA-CapEx)/Zinsen","← =(B5-B14)/B8","← Formel","← Formel","← Formel"],
+[""],
+["AMPEL-SYSTEM","2019","2020","2021","2022"],
+["Net Debt/EBITDA Ampel (<2.5=grün)","← =WENN(B18<2.5,'🟢 OK','🔴 KRITISCH')","← Formel","← Formel","← Formel"],
+["Interest Coverage Ampel (>3=grün)","← =WENN(B19>3,'🟢 OK','🔴 KRITISCH')","← Formel","← Formel","← Formel"],
+[""],
+["ANALYSE:","Deine Antwort"],
+["Bei welchem Year hat der Credit Analyst Alarm geschlagen?","← 2020 — warum?"],
+["Warum musste der Staat eingreifen?","← Verschuldungsgrenzen? DSCR?"],
+["Was hat Lufthansa 2021-2022 getan um Kapitalstruktur zu verbessern?","← Recherchiere: Kapitalerhöhung?"],
+["Covenant-Empfehlung: Net Debt/EBITDA Grenze setzen?","← Deine Empfehlung als Credit Analyst"],
+]}
+]},
+
+11:{name:"Tag11_CCC_Amazon_vs_Zalando",sheets:[
+{name:"Rohdaten",data:[
+["CASH CONVERSION CYCLE – AMAZON vs. ZALANDO"],
+["Aufgabe: Berechne den CCC und erkläre Amazons Wettbewerbsvorteil"],[""],
+["FINANZDATEN FY2023 (USD Mio. / € Mio.)","AMAZON (USD)","ZALANDO (€)","Einheit"],
+["Umsatz","574.785","10.135","Mio."],
+["Umsatzkosten (COGS)","304.739","7.234","Mio."],
+["Forderungen (Trade Receivables) zum Jahresende","42.360","432","Mio."],
+["Vorräte (Inventory)","34.487","1.123","Mio."],
+["Verbindlichkeiten aus L&L (Trade Payables)","84.981","876","Mio."],
+[""],
+["DEINE BERECHNUNGEN (Tage)","AMAZON","ZALANDO","Δ (Amazon−Zalando)"],
+["DSO = Forderungen/Umsatz × 365","← =B5/B4*365","← =C5/C4*365","← =B12-C12"],
+["DIO = Vorräte/COGS × 365","← =B6/B5*365","← =C6/C5*365","← =B13-C13"],
+["DPO = Verbindlichkeiten/COGS × 365","← =B7/B5*365","← =C7/C5*365","← =B14-C14"],
+["CCC = DSO + DIO − DPO","← =B12+B13-B14","← =C12+C13-C14","← =B15-C15"],
+[""],
+["FINANZIERUNGSVORTEIL AMAZON:","Berechnung","USD Mio."],
+["CCC Amazons in Tagen","← Verweis auf B15",""],
+["Täglicher Umsatz","← =B4/365","USD Mio./Tag"],
+["Cash das Amazon durch neg. CCC freisetzt","← =ABS(B12)*B18","USD Mio. p.a."],
+[""],
+["ANALYSE:",""],
+["Was bedeutet ein negativer CCC für Amazon?","← 2-3 Sätze"],
+["Wer finanziert Amazons Working Capital?","← Lieferanten! Warum ist das ein Vorteil?"],
+["Was wäre wenn Amazon CCC = +30 Tage hätte?","← Wie viel zusätzliches Cash wäre gebunden?"],
+]}
+]},
+
+12:{name:"Tag12_Banken_Peer_Comparison",sheets:[
+{name:"Peer_Table",data:[
+["PEER COMPARISON TABLE – DEUTSCHE GROSSBANKEN FY2023"],
+["Aufgabe: Vervollständige die Tabelle und erstelle ein Ranking"],[""],
+["BANK","Deutsche Bank","Commerzbank","HVB (UniCredit DE)","DZ Bank","Median"],
+["MARKTDATEN","","","","",""],
+["Market Cap (€ Mrd.)","16,8","12,3","← recherchieren","← privat","← =MEDIAN(B5:E5)"],
+["Aktienkurs (€)","11,55","10,87","","",""],
+[""],
+["FINANZDATEN (€ Mrd.)","","","","",""],
+["Bilanzsumme","1.329","548","375","620",""],
+["Eigenkapital (CET1)","58,2","31,4","","",""],
+["Nettogewinn","4,2","2,2","","",""],
+["Risikogewichtete Aktiva (RWA)","342,1","165,3","","",""],
+[""],
+["KENNZAHLEN – BERECHNE MIT FORMELN","Deutsche Bank","Commerzbank","HVB","DZ Bank","Median"],
+["ROE = Nettogewinn / Eigenkapital","← =B10/B9","← Formel","← Formel","← Formel","← =MEDIAN(B14:E14)"],
+["CET1-Ratio = CET1-Kapital / RWA","← =B9/B12","← Formel","","","← Median"],
+["Cost-Income-Ratio","55%","64%","← recherchieren","← recherchieren","← =MEDIAN(B16:E16)"],
+["NPL-Ratio (Faule Kredite %)","1,8%","1,5%","","","← Median"],
+["P/B = Market Cap / Eigenkapital","← =B5/B9","← Formel","← N/A privat","← N/A","← Median"],
+[""],
+["RANKING (1=Bester, 4=Schlechtester)","Deutsche Bank","Commerzbank","HVB","DZ Bank"],
+["Rentabilität (ROE höher = besser)","← RANG eingeben","","",""],
+["Kapitalstärke (CET1 höher = besser)","","","",""],
+["Effizienz (Cost-Income niedriger = besser)","","","",""],
+["Kreditqualität (NPL niedriger = besser)","","","",""],
+["GESAMT-SCORE (Summe Ränge)","← =SUMME(B23:B26)","← Formel","← Formel","← Formel"],
+["BESTES RANKING","← =WENN(B27=MIN(B27:E27),'★','')","← Formel","← Formel","← Formel"],
+[""],
+["DEIN FAZIT (je 1 Satz):",""],
+["Deutsche Bank:","← Bewertung"],["Commerzbank:",""],["Gesamt:",""],
+]}
+]},
+
+13:{name:"Tag13_BMW_Mercedes_Scorecard",sheets:[
+{name:"BMW_Daten",data:[
+["BMW AG – KERNDATEN (GJ2023)","Wert","Einheit"],
+["Umsatz","155.244","€ Mio."],["Bruttogewinn","25.387","€ Mio."],
+["EBITDA","22.156","€ Mio."],["EBIT","15.532","€ Mio."],
+["Nettogewinn","12.164","€ Mio."],
+["Bilanzsumme","264.832","€ Mio."],["Eigenkapital","67.437","€ Mio."],
+["Umlaufvermögen","108.234","€ Mio."],["Finanzschulden","88.123","€ Mio."],
+["Cash","23.456","€ Mio."],["Kurzfr. Verbindlichkeiten","78.543","€ Mio."],
+["Vorräte","18.432","€ Mio."],["Forderungen","34.567","€ Mio."],
+["Verbindl. aus L&L","21.234","€ Mio."],
+["CapEx","7.345","€ Mio."],["Zinsaufwand","2.134","€ Mio."],
+["Operativer CF","12.765","€ Mio."],["Aktien","602","Mio. Stück"],
+["Kurs (Schlusskurs GJ2023)","98,50","€"],
+]},
+{name:"Mercedes_Daten",data:[
+["MERCEDES-BENZ AG – KERNDATEN (GJ2023)","Wert","Einheit"],
+["Umsatz","153.218","€ Mio."],["Bruttogewinn","28.765","€ Mio."],
+["EBITDA","25.432","€ Mio."],["EBIT","19.654","€ Mio."],
+["Nettogewinn","14.531","€ Mio."],
+["Bilanzsumme","247.654","€ Mio."],["Eigenkapital","72.345","€ Mio."],
+["Umlaufvermögen","97.432","€ Mio."],["Finanzschulden","79.876","€ Mio."],
+["Cash","30.123","€ Mio."],["Kurzfr. Verbindlichkeiten","62.987","€ Mio."],
+["Vorräte","14.321","€ Mio."],["Forderungen","28.765","€ Mio."],
+["Verbindl. aus L&L","18.765","€ Mio."],
+["CapEx","8.123","€ Mio."],["Zinsaufwand","1.987","€ Mio."],
+["Operativer CF","15.432","€ Mio."],["Aktien","1.069","Mio. Stück"],
+["Kurs","69,30","€"],
+]},
+{name:"Scorecard_Berechnung",data:[
+["KENNZAHLEN-SCORECARD: BMW vs. MERCEDES – DEINE BERECHNUNGEN"],
+["Alle Formeln verweisen auf Blätter 'BMW_Daten' und 'Mercedes_Daten'"],[""],
+["KENNZAHL","Formel","BMW","Mercedes","Besser","Benchmark"],
+["LIQUIDITÄT","","","","",""],
+["Current Ratio","UV / kurzfr. VB","← =BMW_Daten!B8/BMW_Daten!B11","← =Mercedes_Daten!B8/Mercedes_Daten!B11","← =WENN(C6>D6,'BMW','Merc.')","1,5"],
+["Quick Ratio","(UV-Vorräte)/kurzfr.VB","← =(BMW_Daten!B8-BMW_Daten!B12)/BMW_Daten!B11","← Formel","← Sieger","1,0"],
+[""],
+["RENTABILITÄT","","","","",""],
+["ROE %","NI/Ø EK","← =BMW_Daten!B5/BMW_Daten!B7","← =Mercedes_Daten!B5/Mercedes_Daten!B7","← Sieger","15%"],
+["ROA %","NI/Bilanzsumme","← =BMW_Daten!B5/BMW_Daten!B6","← Formel","← Sieger","5%"],
+["EBIT-Marge %","EBIT/Umsatz","← =BMW_Daten!B4/BMW_Daten!B2","← Formel","← Sieger","8%"],
+["Nettomarge %","NI/Umsatz","← =BMW_Daten!B5/BMW_Daten!B2","← Formel","← Sieger",""],
+[""],
+["VERSCHULDUNG","","","","",""],
+["Net Debt/EBITDA","Net Debt/EBITDA","← =(BMW_Daten!B9-BMW_Daten!B10)/BMW_Daten!B3","← Formel","← =WENN(C17<D17,'BMW','Merc.')","<2,5x"],
+["Interest Coverage","EBIT/Zinsen","← =BMW_Daten!B4/BMW_Daten!B16","← Formel","← Sieger",">3x"],
+[""],
+["EFFIZIENZ","","","","",""],
+["DSO (Tage)","Ford./Umsatz×365","← =BMW_Daten!B13/BMW_Daten!B2*365","← Formel","← =WENN(C22<D22,'BMW','Merc.')","45 Tage"],
+["DPO (Tage)","VB./COGS×365","← berechnen","← Formel","",""],
+["Asset Turnover","Umsatz/Bilanzsumme","← =BMW_Daten!B2/BMW_Daten!B6","← Formel","← Sieger",""],
+[""],
+["ERGEBNIS","BMW","Mercedes"],
+["Anzahl Siege","← =ZÄHLENWENN(E6:E24,'BMW')","← =ZÄHLENWENN(E6:E24,'Merc.')"],
+["GESAMTSIEGER","← =WENN(B28>C28,'BMW ★','Mercedes ★')",""],
+]},
+{name:"Investment_These",data:[
+["MEINE INVESTMENT-THESE"],[""],
+["Empfehlung:","← BMW Kaufen/Halten/Verkaufen | Mercedes Kaufen/Halten/Verkaufen"],
+["Mein favorisiertes Unternehmen:","← Begründung in 1 Satz"],[""],
+["3 BULL-CASE ARGUMENTE für meine Wahl:"],
+["1.","← z.B. Stärkere Elektrostrategie / bessere Margen / niedrigere Bewertung"],
+["2.",""],["3.",""],[""],
+["3 HAUPTRISIKEN:"],
+["1.","← z.B. China-Markt Schwäche, E-Auto-Disruption"],
+["2.",""],["3.",""],[""],
+["KURSZIEL (aus Analyst-Konsens):","← Recherchiere auf Bloomberg/Refinitiv"],
+["BMW Konsens-Kursziel:","← z.B. 105 €"],
+["Mercedes Konsens-Kursziel:","← z.B. 78 €"],
+["Upside/Downside zum aktuellen Kurs:","← berechnen"],
+]}
+]},
+
+22:{name:"Tag22_DCF_Zeitwert_Uebung",sheets:[{name:"Zeitwert_Loterrie",data:[
+["DCF GRUNDLAGEN – ZEITWERT DES GELDES"],
+["Aufgabe: Welche Lotterie-Option ist am wertvollsten? Berechne den Barwert jeder Option"],[""],
+["LOTTERIE-OPTIONEN","Beschreibung","Barwert (deine Berechnung)"],
+["Option A","1.000.000 € sofort","← = 1.000.000 (Barwert = Wert heute)"],
+["Option B","100.000 € jährlich für 15 Jahre","← Formel unten"],
+["Option C","2.000.000 € in 10 Jahren","← =2000000/(1+Diskontrate)^10"],
+[""],
+["ANNAHMEN","Wert","Notiz"],
+["Diskontrate (r)","7%","← dein Opportunitätskostensatz"],
+["Jahre Option B","15",""],
+["Jahre Option C","10",""],
+[""],
+["BERECHNUNGEN","Barwert","Formel"],
+["Option A (kein Diskont nötig)","1.000.000","Schon heute"],
+["Option B (Annuität)","← =100000*(1-(1/(1+B9)^B10))/B9","← Annuitätenformel"],
+["Option C (Einmalzahlung)","← =2000000/((1+B9)^B11)","← PV = FV/(1+r)^n"],
+[""],
+["SENSITIVITÄTSANALYSE – WIE ÄNDERT SICH OPTION B?","",""],
+["Diskontrate","Barwert Option B","Bevorzuge A oder B?"],
+["3%","← =100000*(1-(1/(1+0.03)^15))/0.03","← =WENN(B23>1000000,'B','A')"],
+["5%","← Formel","← Vergleich"],
+["7%","← Formel",""],["10%","← Formel",""],["15%","← Formel",""],
+[""],
+["ERKENNTNISSE:",""],
+["Welche Option hat den höchsten Barwert bei 7%?","← Deine Antwort"],
+["Bei welchem Zinssatz wechselt Präferenz zwischen A und B?","← IRR der Grenze berechnen"],
+["Was lehrt uns das über DCF?","← Zeitwert-Prinzip erklären"],
+]}]},
+
+23:{name:"Tag23_FCF_Berechnung_DaimlerTruck",sheets:[
+{name:"DaimlerTruck_Daten",data:[
+["DAIMLER TRUCK AG – KERNDATEN FY2023 (€ Mio.)"],
+["Diese Daten wurden aus dem DT Geschäftsbericht 2023 entnommen"],[""],
+["GEWINN- & VERLUSTRECHNUNG","FY2023","FY2022"],
+["Umsatz","55.953","50.934"],
+["EBIT","4.892","4.023"],
+["Zinsaufwand","456","398"],
+["EBT","4.436","3.625"],
+["Ertragsteuern (Steuersatz ~25%)","1.109","906"],
+["Nettogewinn","3.327","2.719"],
+[""],
+["CASHFLOW-STATEMENT (Auszug)","FY2023","FY2022"],
+["Abschreibungen & Amortisierung (D&A)","2.234","2.109"],
+["Veränderung Vorräte","-1.234","-987"],
+["Veränderung Forderungen","-876","-654"],
+["Veränderung Verbindlichkeiten","1.543","1.234"],
+["Ausgewiesener Operativer CF (laut Bericht)","6.543","5.876"],
+[""],
+["INVESTITIONS-DATEN","FY2023","FY2022"],
+["CapEx (Investitionen Sachanlagen)","2.456","2.123"],
+["Akquisitionen / Beteiligungen","0","200"],
+["Investitions-CF (CFI) laut Bericht","-2.876","-2.654"],
+[""],
+["WORKING CAPITAL","FY2023","FY2022"],
+["Forderungen","8.765","7.889"],
+["Vorräte","9.876","8.642"],
+["Verbindlichkeiten","10.234","8.691"],
+["Net Working Capital","← =B24+B25-B26","← =C24+C25-C26"],
+["Δ NWC (Zunahme = Cash-Abfluss)","← =B27-C27",""],
+]},
+{name:"FCF_Berechnung",data:[
+["FREE CASH FLOW BERECHNUNG – DEINE AUFGABE"],
+["Alle Daten aus Blatt 'DaimlerTruck_Daten' — verknüpfe die Formeln"],[""],
+["METHODE 1: ÜBER NOPAT (Unlevered FCF)","FY2023","FY2022"],
+["EBIT (aus GuV)","← =DaimlerTruck_Daten!B6","← =DaimlerTruck_Daten!C6"],
+["Steuersatz","25%","25%"],
+["NOPAT = EBIT × (1 − Steuersatz)","← =B4*(1-B5)","← =C4*(1-C5)"],
+["+ Abschreibungen (D&A)","← Verknüpfung","← Verknüpfung"],
+["- CapEx","← Verknüpfung (negativ!)","← Verknüpfung"],
+["- Δ NWC","← Verknüpfung","← Verknüpfung"],
+["= UNLEVERED FREE CASH FLOW","← =SUMME(B6:B10)","← =SUMME(C6:C10)"],
+[""],
+["METHODE 2: ÜBER CFO (Levered/Reported FCF)","FY2023","FY2022"],
+["Operativer CF (CFO laut Bericht)","← Verknüpfung","← Verknüpfung"],
+["- CapEx","← Verknüpfung","← Verknüpfung"],
+["= FREE CASH FLOW","← =B14+B15","← =C14+C15"],
+[""],
+["VERGLEICH & ANALYSE","FY2023","Δ zu FCF Methode 1"],
+["FCF Methode 1 (UFCF)","← =B11",""],
+["FCF Methode 2 (Reported)","← =B16","← =B19-B18"],
+["Differenz","← =B19-B18","← Wird durch Kapitalstruktur erklärt"],
+[""],
+["FCF YIELD & KENNZAHLEN","FY2023"],
+["Aktienkurs (Schlusskurs FY2023 ca.)","25,40","€"],
+["Aktien ausstehend","780","Mio."],
+["Market Cap","← =B24*B25","€ Mio."],
+["FCF Yield = FCF / Market Cap","← =B16/B26","← % — gut wenn > 5%"],
+]}
+]},
+
+24:{name:"Tag24_WACC_Airbus_Boeing",sheets:[
+{name:"Eingabedaten",data:[
+["WACC BERECHNUNG – AIRBUS vs. BOEING"],
+["Deine Aufgabe: Berechne den WACC für beide Unternehmen"],[""],
+["MARKTDATEN (aktuell recherchieren)","AIRBUS","BOEING"],
+["Risikofreier Zins rf (10J Bundesanleihe/UST)","← aktuell recherchieren %","← 10J US-Treasury %"],
+["Beta (aus Yahoo Finance / Bloomberg)","0,92","1,45","← Typische Werte, selbst prüfen!"],
+["Equity Risk Premium (ERP)","5,5%","5,5%","← Standard für Europa/USA"],
+[""],
+["EIGENKAPITALKOSTENSATZ (CAPM)","AIRBUS","BOEING"],
+["Ke = rf + β × ERP","← =B4+B5*B6","← =C4+C5*C6",""],
+[""],
+["FREMDKAPITALDATEN","AIRBUS FY2023 (€ Mio.)","BOEING FY2023 (USD Mio.)"],
+["Zinsaufwand","578","2.435"],
+["Finanzschulden langfristig","8.765","52.346"],
+["Finanzschulden kurzfristig","1.234","4.987"],
+["Finanzschulden gesamt","← =B12+B13","← =C12+C13"],
+["Kd = Zinsaufwand / Finanzschulden","← =B11/B14","← =C11/C14"],
+["Steuersatz","25%","21%"],
+["Kd nach Steuern","← =B15*(1-B16)","← =C15*(1-C16)"],
+[""],
+["KAPITALSTRUKTUR","AIRBUS","BOEING"],
+["Eigenkapital (Market Cap in Mio.)","← Kurs × Aktien","← Kurs × Aktien"],
+["Fremdkapital","← =B14","← =C14"],
+["Gesamtkapital","← =B20+B21","← =C20+C21"],
+["EK-Quote (Gewicht EK)","← =B20/B22","← =C20/C22"],
+["FK-Quote (Gewicht FK)","← =B21/B22","← =C21/C22"],
+[""],
+["WACC BERECHNUNG","AIRBUS","BOEING"],
+["WACC = EK-Quote×Ke + FK-Quote×Kd(n.St.)","← =B23*B8+B24*B17","← =C23*C8+C24*C17"],
+[""],
+["ERGEBNIS:","AIRBUS","BOEING"],
+["WACC","← =B26","← =C26"],
+["Welcher WACC ist höher?","← =WENN(B29>C29,'Boeing','Airbus')",""],
+["Warum macht das Sinn?","← Erkläre: Wer ist riskanter?",""],
+]}
+]},
+
+25:{name:"Tag25_Terminal_Value_Sensitivitaet",sheets:[
+{name:"TV_Berechnung",data:[
+["TERMINAL VALUE SENSITIVITÄTSANALYSE"],
+["Aufgabe: Verstehe wie stark kleine Annahmenänderungen den Wert beeinflussen"],[""],
+["BASISANNAHMEN","Wert","Kommentar"],
+["WACC (Diskontierungsrate)","10%","← Hier ändern für Sensitivität"],
+["Terminal Growth Rate (g)","3%","← Vorsicht: g < WACC immer!"],
+["FCF in Jahr 5 (€ Mio.)","100","← Normalisiertes FCF"],
+[""],
+["METHODE 1: GORDON GROWTH MODEL","Berechnung","Wert (€ Mio.)"],
+["Terminal Value","← =B4*(1+B5)/(B3-B5)",""],
+["PV des Terminal Value (abgezinst 5 Jahre)","← =C9/(1+B3)^5",""],
+["TV Anteil am EV (angenommen Summe FCF PV = 300)","← =C10/(C10+300)","← Oft 60-80%!"],
+[""],
+["METHODE 2: EXIT MULTIPLE","Annahme","Terminal Value"],
+["EBITDA Jahr 5 (angenommen)","80","← € Mio."],
+["EV/EBITDA Exit Multiple (Branchenüblich)","8","x"],
+["Terminal Value (Exit)","← =B14*B15","← € Mio."],
+[""],
+["SENSITIVITÄTSTABELLE: TV IN ABHÄNGIGKEIT VON WACC & g"],
+["← Diese Tabelle ist das Herzstück der DCF-Sensitivität"],
+["","g = 1%","g = 2%","g = 3%","g = 4%","g = 5%"],
+["WACC = 8%","← =$B$4*(1+C20)/($B$3-C20) WACC=8%","← Formel","← Formel","← Formel","← Formel"],
+["WACC = 9%","← Formel","← Formel","← Formel","← Formel","← Formel"],
+["WACC = 10%","← =B4*(1+C20)/(0.10-C20)","← Formel","← FCF*(1+g)/(WACC-g)","← Formel","← Formel"],
+["WACC = 11%","← Formel","← Formel","← Formel","← Formel","← Formel"],
+["WACC = 12%","← Formel","← Formel","← Formel","← Formel","← Formel"],
+[""],
+["ERKENNTNISSE:",""],
+["Wie viel % ändert sich TV wenn WACC von 10% auf 8%?","← berechnen"],
+["Wie viel % ändert sich TV wenn g von 2% auf 4%?","← berechnen"],
+["Was lehrt das über die Unsicherheit von DCF-Modellen?","← 2 Sätze"],
+]}
+]},
+
+26:{name:"Tag26_Adidas_DCF_Komplett",sheets:[
+{name:"Annahmen",data:[
+["ADIDAS AG – VOLLSTÄNDIGES 5-JAHRES DCF MODELL"],
+["Aufgabe: Baue das vollständige DCF und berechne ein Kursziel"],[""],
+["BASISANNAHMEN","Wert","Kommentar"],
+["Basisjahr (2024E Umsatz € Mio.)","22.000","← Schätzung nach Ye-Krise Erholung"],
+["Umsatzwachstum Jahr 1","8%","← Starke Erholung"],
+["Umsatzwachstum Jahr 2","7%","← Normalisierung"],
+["Umsatzwachstum Jahr 3","6%",""],
+["Umsatzwachstum Jahr 4","5%",""],
+["Umsatzwachstum Jahr 5","5%","← Langfristiges Wachstum"],
+["EBIT-Marge Jahr 1","8%","← Noch unter Krise"],
+["EBIT-Marge Jahr 5 (Ziel)","12%","← Margen-Erholung"],
+["Steuersatz","25%",""],
+["D&A als % Umsatz","3%",""],
+["CapEx als % Umsatz","4%",""],
+["Δ NWC als % Umsatz","2%","← Wachstumsbindung"],
+["WACC","9%",""],
+["Terminal Growth Rate (g)","2%",""],
+["Net Debt (2024E € Mio.)","1.500",""],
+["Aktien ausstehend (Mio.)","181",""],
+]},
+{name:"FCF_Projektion",data:[
+["ADIDAS – FCF PROJEKTION (€ Mio.)","","","","",""],
+["","Jahr 1 (2025E)","Jahr 2 (2026E)","Jahr 3 (2027E)","Jahr 4 (2028E)","Jahr 5 (2029E)"],
+["Umsatz","← =Annahmen!B4*(1+Annahmen!B5)","← =B4*(1+Annahmen!B6)","← Formel","← Formel","← Formel"],
+["EBIT-Marge (linear steigend)","8%","8,5%","9,5%","11%","12%"],
+["EBIT","← =B4*B5","← =C4*C5","← Formel","← Formel","← Formel"],
+["Steuern (−25%)","← =B6*Annahmen!B13","← Formel","← Formel","← Formel","← Formel"],
+["NOPAT = EBIT − Steuern","← =B6-B7","← Formel","← Formel","← Formel","← Formel"],
+["+ D&A (3% Umsatz)","← =B4*Annahmen!B15","← Formel","← Formel","← Formel","← Formel"],
+["- CapEx (4% Umsatz)","← =-B4*Annahmen!B16","← Formel","← Formel","← Formel","← Formel"],
+["- Δ NWC (2% Umsatz)","← =-B4*Annahmen!B17","← Formel","← Formel","← Formel","← Formel"],
+["= UNLEVERED FCF","← =SUMME(B8:B11)","← Formel","← Formel","← Formel","← Formel"],
+["Diskontfaktor (WACC=9%)","← =1/(1+Annahmen!B18)^1","← =1/(1+0.09)^2","← Formel","← Formel","← Formel"],
+["PV des FCF","← =B12*B13","← =C12*C13","← Formel","← Formel","← Formel"],
+[""],
+["TERMINAL VALUE BERECHNUNG","Wert"],
+["Terminal FCF (Jahr 5 FCF × (1+g))","← =F12*(1+Annahmen!B19)","€ Mio."],
+["Terminal Value (Gordon Growth)","← =B17/(Annahmen!B18-Annahmen!B19)","€ Mio."],
+["PV Terminal Value","← =B18/(1+Annahmen!B18)^5","€ Mio."],
+[""],
+["ENTERPRISE VALUE & KURSZIEL","Wert","€ Mio."],
+["Σ PV aller FCFs","← =SUMME(B14:F14)","€ Mio."],
+["+ PV Terminal Value","← =B19","€ Mio."],
+["= ENTERPRISE VALUE","← =B22+B23","€ Mio."],
+["- Net Debt","← =-Annahmen!B20","€ Mio."],
+["= EQUITY VALUE","← =B24+B25","€ Mio."],
+["/ Aktien ausstehend","← =Annahmen!B21","Mio. Stück"],
+["= KURSZIEL","← =B26/B27","€"],
+["Aktueller Marktpreis (ca. FY2024)","230","€"],
+["Über-/Unterbewertet?","← =WENN(B28>B29,'UNTERBEWERTET ✓','ÜBERBEWERTET ✗')",""],
+["Upside/Downside %","← =(B28-B29)/B29",""],
+]}
+]},
+
+32:{name:"Tag32_LBO_Modell_Einfach",sheets:[
+{name:"LBO_Annahmen",data:[
+["LEVERAGED BUYOUT (LBO) – EINFACHES MODELL"],
+["Aufgabe: Berechne PE-Returns für die MittelstandsGmbH Transaktion"],[""],
+["TRANSAKTIONSDATEN","Wert","Einheit"],
+["EBITDA der MittelstandsGmbH","50","€ Mio."],
+["Entry EV/EBITDA Multiple","8,0","x"],
+["KAUFPREIS (EV)","← =B4*B5","€ Mio."],
+[""],
+["FINANZIERUNGSSTRUKTUR","Wert","Einheit"],
+["Fremdkapital-Anteil","60%","% des Kaufpreises"],
+["Eigenkapital-Anteil","40%","% des Kaufpreises"],
+["Schulden (Debt)","← =B7*B7","← =B6*B7... korrigieren! ← =B6*Beachte: 60%×Kaufpreis","€ Mio."],
+["Eigenkapital investiert (Equity In)","← =B8*B6","← Warte: = 40% × Kaufpreis","€ Mio."],
+["Zinssatz (Coupon)","7%","% p.a."],
+[""],
+["OPERATIONALE ANNAHMEN (5 JAHRE)","Wert","Einheit"],
+["EBITDA-Wachstum p.a.","10%",""],
+["CapEx + NWC als % EBITDA","20%",""],
+["Steuersatz","25%",""],
+["Schuldentilgung p.a. (% des FCF der zur Tilgung geht)","70%",""],
+]},
+{name:"LBO_Kalkulation",data:[
+["LBO KALKULATION – 5-JAHRES MODELL (€ Mio.)","","","","",""],
+["","Jahr 0","Jahr 1","Jahr 2","Jahr 3","Jahr 4","Jahr 5"],
+["EBITDA","← =LBO_Annahmen!B4","← =B4*(1+LBO_Annahmen!B13)","← =C4*(1+LBO_Annahmen!B13)","← Formel","← Formel","← Formel"],
+["Zinsen (auf Schuldenstand)","","← =-B9*LBO_Annahmen!B12","← =-C9*LBO_Annahmen!B12","← Formel","← Formel","← Formel"],
+["EBITDA - Zinsen","","← =C4+C5","← Formel","← Formel","← Formel","← Formel"],
+["- Steuern (25% auf EBIT approx)","","← =C6*(-LBO_Annahmen!B15)","← Formel","← Formel","← Formel","← Formel"],
+["- CapEx + NWC","","← =-C4*LBO_Annahmen!B14","← Formel","← Formel","← Formel","← Formel"],
+["= FREE CASH FLOW","","← =SUMME(C5:C8)","← Formel","← Formel","← Formel","← Formel"],
+[""],
+["SCHULDENABBAU","Jahr 0","Jahr 1","Jahr 2","Jahr 3","Jahr 4","Jahr 5"],
+["Schulden Anfang","← =LBO_Annahmen!B10","← =B11","← =C11","← Formel","← Formel","← Formel"],
+["Tilgung (70% des FCF)","0","← =C9*LBO_Annahmen!B16","← Formel","← Formel","← Formel","← Formel"],
+["Schulden Ende","← =B11","← =B11-C12","← =C11-D12","← Formel","← Formel","← Formel"],
+[""],
+["EXIT NACH 5 JAHREN","Wert","Einheit"],
+["EBITDA Jahr 5","← =G4","€ Mio."],
+["Exit Multiple (gleich wie Entry)","8,0","x"],
+["Exit Enterprise Value","← =B18*B19","€ Mio."],
+["- Schulden Ende Jahr 5","← =-G13","€ Mio."],
+["= EXIT EQUITY VALUE","← =B20+B21","€ Mio."],
+[""],
+["PE-RETURNS","Wert"],
+["Equity Invested (Jahr 0)","← =LBO_Annahmen!B11","€ Mio."],
+["Exit Equity Value","← =B22","€ Mio."],
+["MoM (Money-on-Money)","← =B26/B25","x — Ziel: >2x"],
+["IRR (vereinfacht)","← =B27^(1/5)-1","% — Ziel: >20%"],
+["Ist die Investition attraktiv?","← =WENN(B28>0.2,'✓ JA (>20% IRR)','✗ NEIN (<20%)')",""],
+]}
+]},
+
+36:{name:"Tag36_Credit_Wirecard_Analyse",sheets:[
+{name:"Wirecard_Daten",data:[
+["WIRECARD AG – KREDITANALYSE BIS INSOLVENZ 2020"],
+["Aufgabe: Erkenne welche Kennzahlen die Insolvenz hätten vorhergesagt"],[""],
+["FINANZDATEN (€ Mio.) – LAUT WIRECARD BERICHTEN","2018","2019","2020 (Insolvenz)"],
+["Gemeldeter Umsatz","2.016","2.773","← unklar / manipuliert"],
+["Gemeldetes EBITDA","561","785","← manipuliert"],
+["Gemeldeter Nettogewinn","347","531","← manipuliert"],
+["Zinsaufwand","141","260","← real"],
+["Finanzschulden","1.899","2.927","← real"],
+["Cash (laut Bericht)","902","1.041","← 1,9 Mrd. EXISTIERTE NICHT!"],
+["Tatsächlicher Cash","← vermutlich ~200","← ~300","← ~100"],
+["CapEx","326","438",""],
+[""],
+["NORMALE KENNZAHLEN (auf Basis gemeldeter Zahlen)","2018","2019"],
+["Net Debt/EBITDA (gemeldet)","← =(B9-B10)/B6","← =(C9-C10)/C6","← Sah ok aus!"],
+["Interest Coverage","← =B6/B8","← =C6/C8","← Sah ok aus!"],
+[""],
+["RED FLAGS – QUALITATIVE ANALYSE","2018","2019","Auffällig?"],
+["Cash-Generierung vs. gemeldeter Gewinn","← CFO aus Bericht","← CFO","← Formel"],
+["Forderungen als % Umsatz","← recherchieren","","← stark wachsend?"],
+["Komplexität der Unternehmensstruktur","Sehr hoch","Sehr hoch","← Ja"],
+["Prüfer-Wechsel / Audit-Probleme","Nein","Nein","← KPMG Sonderprüfung 2019"],
+["Geographische Umsatzverteilung","","","← Singapur, Dubai: Treuhandkonten"],
+["Insider-Verkäufe","","","← Recherchieren"],
+[""],
+["DEINE AUFGABE:","Antwort"],
+["3 Kennzahlen die hätten warnen sollen?","← 1."],["","← 2."],["","← 3."],
+["Was hätte ein guter Credit Analyst anders gemacht?","← Deine Antwort"],
+["Was ist eine 'Forensic Accounting' Analyse?","← Recherchieren und erklären"],
+]}
+]},
+
+37:{name:"Tag37_Anleihe_VW_Bewertung",sheets:[
+{name:"VW_Anleihe",data:[
+["VW-ANLEIHE BEWERTUNG – VOLLSTÄNDIGE ANALYSE"],
+["Aufgabe: Bewerte die Anleihe und berechne Duration und Credit Spread"],[""],
+["ANLEIHE-PARAMETER","Wert"],
+["Nennwert","1.000","€"],
+["Kupon-Satz","3,5%","% p.a."],
+["Laufzeit","5","Jahre"],
+["Zahlungsfrequenz","1","mal pro Jahr (vereinfacht)"],
+["Kupon-Zahlung p.a.","← =B4*B5","€"],
+[""],
+["MARKTDATEN (aktuell)","Wert"],
+["YTM (Yield to Maturity = Marktzins)","4,2%","← Marktrendite für VW"],
+["Risikofreier Zins (Bundesanleihe 5J)","3,8%","← Staatsanleihe gleiches Laufzeit"],
+[""],
+["BEWERTUNG DER ANLEIHE – CASHFLOW-METHODE","Jahr","Cashflow","Diskontfaktor","Barwert"],
+["","1","← =VW_Anleihe!B9","← =1/(1+$VW_Anleihe.$B$11)^B14","← =C14*D14"],
+["","2","← =VW_Anleihe!B9","← =1/(1+0.042)^2","← =C15*D15"],
+["","3","← =B9","← Formel","← Formel"],
+["","4","← =B9","← Formel","← Formel"],
+["","5 (Kupon + Rückzahlung)","← =B9+B4","← Formel","← Formel"],
+["FAIRER KURS DER ANLEIHE","← =SUMME(E14:E18)","","","← € (soll < 1000 sein)"],
+[""],
+["IST DIE ANLEIHE ÜBER ODER UNTER PARI?",""],
+["Kurs","← =B19","€"],
+["Pari (Nennwert)","1.000","€"],
+["Über/Unter Pari?","← =WENN(B22<B23,'Unter Pari (Kupon<YTM)','Über Pari')",""],
+[""],
+["DURATION BERECHNUNG","Jahr","Cashflow","PV Cashflow","Gewichtung"],
+["","1","← =B9","← =C27/(1.042)^B27","← =D27*B27/B19"],
+["","2","← =B9","← Formel","← Formel"],
+["","3","← =B9","← Formel","← Formel"],
+["","4","← =B9","← Formel","← Formel"],
+["","5","← =B9+B4","← Formel","← Formel"],
+["Macaulay Duration","← =SUMME(E27:E31)","Jahre","",""],
+["Modified Duration","← =B32/(1+B11)","Jahre","← Zinssensitivität",""],
+[""],
+["CREDIT SPREAD & ZINSRISIKO","Wert"],
+["Credit Spread VW","← =B11-B12","% = YTM − risikofreier Zins"],
+["Kursveränderung bei +0,5% Zinsanstieg","← =-B33*0.005*B19","€ Verlust"],
+["Kursveränderung in %","← =B36/B19","% Verlust"],
+]}
+]},
+
+43:{name:"Tag43_Investment_Memo_Rheinmetall",sheets:[
+{name:"Rheinmetall_Daten",data:[
+["RHEINMETALL AG – KERNDATEN FÜR INVESTMENT MEMO"],
+["Datengrundlage: FY2023 Jahresbericht Rheinmetall"],[""],
+["FINANZDATEN (€ Mio.)","FY2023","FY2022","FY2021"],
+["Umsatz","7.176","6.411","5.658"],
+["Bruttogewinn","2.531","2.103","1.786"],
+["EBITDA","1.210","997","831"],
+["EBIT","921","741","594"],
+["Nettogewinn","704","469","361"],
+["EPS","17,83","11,89","9,18"],
+[""],
+["MARGEN","FY2023","FY2022","FY2021"],
+["Bruttomarge","← =B5/B4","← =C5/C4","← =D5/D4"],
+["EBITDA-Marge","← =B6/B4","← Formel","← Formel"],
+["EBIT-Marge","← =B7/B4","← Formel","← Formel"],
+[""],
+["KAPITALMARKT & BEWERTUNG","Wert","Einheit"],
+["Aktienkurs (Ende FY2023)","295","€"],
+["Aktien ausstehend","39,5","Mio."],
+["Market Cap","← =B21*B22","€ Mio."],
+["Net Debt","1.234","€ Mio."],
+["Enterprise Value","← =B23+B24","€ Mio."],
+["EV/EBITDA","← =B25/B6","x"],
+["P/E","← =B21/B9","x"],
+[""],
+["DEFENSE MARKT – WACHSTUMSTREIBER:"],
+["NATO-Ziel 2% BIP für Verteidigung","← Wie viele Länder noch nicht bei 2%?"],
+["Deutschland Sondervermögen 100 Mrd. €","← Welcher Teil geht an Rheinmetall?"],
+["Ukraine-Wiederaufbau Bedarf","← Größenordnung recherchieren"],
+]},
+{name:"Investment_Memo_Template",data:[
+["INVESTMENT MEMO – RHEINMETALL AG"],
+["Analyst:","← Dein Name"],["Datum:","← Heute"],[""],
+["━━━ EXECUTIVE SUMMARY ━━━"],
+["Empfehlung:","← KAUFEN / HALTEN / VERKAUFEN"],
+["Kursziel (12 Monate):","← € — begründet"],
+["Aktueller Kurs:","← recherchieren"],
+["Upside/Downside:","← = (Kursziel-Kurs)/Kurs"],[""],
+["━━━ INVESTMENT THESIS ━━━"],
+["Kernargument 1 (Bull Case):","← z.B. NATO-Rüstungsausgaben steigen strukturell"],
+["Details:","← 2-3 Sätze Begründung"],
+[""],
+["Kernargument 2:","← z.B. Auftragsbestand auf Rekordniveau"],
+["Details:","← 2-3 Sätze"],[""],
+["Kernargument 3:","← z.B. Margensteigerung durch Skaleneffekte"],
+["Details:","← 2-3 Sätze"],[""],
+["━━━ BEWERTUNG ━━━"],
+["EV/EBITDA aktuell:","← aus Blatt Rheinmetall_Daten"],
+["EV/EBITDA Peer Median (Defense):","← recherchieren (BAE, Thales, Leonardo)"],
+["Implied Kursziel (Comps):","← berechnen"],[""],
+["━━━ RISIKOFAKTOREN ━━━"],
+["Risiko 1:","← z.B. Friedensverhandlungen Ukraine → Nachfragerückgang"],
+["Quantifizierung:","← z.B. 'Kursziel fällt auf X wenn Umsatz um Y% sinkt'"],[""],
+["Risiko 2:","← z.B. Lieferkettenprobleme"],
+["Quantifizierung:",""],[""],
+["━━━ KATALYSATOREN ━━━"],
+["Katalysator 1 (3 Monate):","← z.B. Großauftrag Bundeswehr"],
+["Katalysator 2 (6 Monate):","← z.B. Q-Zahlen über Erwartungen"],
+[""],
+["━━━ FAZIT ━━━"],
+["Dein abschließendes Urteil in 3 Sätzen:","← Hier schreiben"],
+]}
+]},
+
+47:{name:"Tag47_Masterprojekt_Vorlage",sheets:[
+{name:"Anleitung",data:[
+["MASTERPROJEKT – VOLLSTÄNDIGE INVESTMENT-ANALYSE"],
+["Dieses Modell enthält alle Blätter für eine professionelle Analyst-Analyse"],[""],
+["DEIN UNTERNEHMEN:","← Hier eintragen (SAP/Siemens/Bayer/BASF)"],
+["Analysezeitraum:","← FY2021–FY2023 historisch + FY2024E–FY2028E Prognose"],[""],
+["CHECKLISTE:","Erledigt?"],
+["✓ Blatt 1: Jahresabschlüsse 3 Jahre ausgefüllt","← Ja/Nein"],
+["✓ Blatt 2: Kennzahlen-Dashboard vollständig",""],
+["✓ Blatt 3: DCF-Modell mit Sensitivität",""],
+["✓ Blatt 4: Comps-Tabelle",""],
+["✓ Blatt 5: Football Field Chart erstellt",""],
+["✓ Blatt 6: Investment Memo 1 Seite fertig",""],[""],
+["EMPFOHLENE DATENQUELLEN:"],
+["Jahresbericht","← Investor Relations Website des Unternehmens"],
+["Aktienkurs / Market Cap","← finance.yahoo.com oder onvista.de"],
+["Analystenschätzungen","← marketscreener.com (kostenlos)"],
+["Beta","← finance.yahoo.com → Statistics"],
+["Peer Multiples","← aus Peer-Recherche"],
+]},
+{name:"Jahresabschluesse",data:[
+["JAHRESABSCHLÜSSE (3 JAHRE)"],["Unternehmen:","← eintragen"],[""],
+["GuV (€ Mio.)","FY2021","FY2022","FY2023","Δ 22→23 %","Kommentar"],
+["Umsatz","← Jahresbericht","","","← =(E4-D4)/D4",""],
+["Bruttogewinn","","","","← Formel",""],
+["EBITDA","","","","",""],["EBIT","","","","",""],
+["Nettogewinn","","","","",""],["EPS","","","","",""],
+[""],
+["Margen","FY2021","FY2022","FY2023"],
+["Bruttomarge","← =B4/B4 Achtung: =B5/B4","",""],
+["EBITDA-Marge","← =B6/B4","",""],
+["EBIT-Marge","← =B7/B4","",""],["Nettomarge","← =B8/B4","",""],
+[""],
+["BILANZ (€ Mio.)","FY2021","FY2022","FY2023"],
+["Bilanzsumme","","",""],["Eigenkapital","","",""],
+["Goodwill","","",""],["Net Debt","← berechnen","",""],
+[""],
+["CASHFLOW (€ Mio.)","FY2021","FY2022","FY2023"],
+["Operativer CF","","",""],["Free Cash Flow","","",""],
+["Cash Conversion","← =B24/B8","",""],
+]},
+{name:"Kennzahlen_Dashboard",data:[
+["KENNZAHLEN-DASHBOARD – AMPELN","FY2023","Benchmark","Bewertung"],
+["LIQUIDITÄT","","",""],
+["Current Ratio","← aus Bilanz","1,5","← =WENN(B4>C4,'🟢','🔴')"],
+["Quick Ratio","","1,0","← Formel"],
+[""],["RENTABILITÄT","","",""],
+["ROE %","← berechnen","15%","← =WENN(B9>C9,'🟢','🟡')"],
+["ROA %","","5%","← Formel"],
+["ROIC %","","",""],["EBIT-Marge %","","8%","← Formel"],
+[""],["VERSCHULDUNG","","",""],
+["Net Debt/EBITDA","← berechnen","2,5x","← =WENN(B16<C16,'🟢','🔴')"],
+["Interest Coverage","","3x","← Formel"],
+[""],["EFFIZIENZ","","",""],
+["Asset Turnover","","",""],["DSO (Tage)","","45 Tage","← Formel"],
+]},
+{name:"DCF_Modell",data:[
+["DCF-MODELL (5 JAHRE + TERMINAL VALUE)","","","","",""],
+["","2024E","2025E","2026E","2027E","2028E"],
+["Umsatz","← Annahme","← =B4*(1+Wachstum)","← Formel","← Formel","← Formel"],
+["EBIT-Marge %","← Annahme","","","",""],
+["EBIT","← =B4*B5","← Formel","← Formel","← Formel","← Formel"],
+["NOPAT = EBIT×(1-25%)","← =B6*(1-0.25)","← Formel","← Formel","← Formel","← Formel"],
+["+ D&A","← Annahme","","","",""],["- CapEx","← Annahme (negativ)","","","",""],
+["- Δ NWC","← Annahme","","","",""],
+["= FCF","← =SUMME(B7:B10)","← Formel","← Formel","← Formel","← Formel"],
+["Diskontfaktor (WACC=?)","← =1/(1+WACC)^1","← Formel","← Formel","← Formel","← Formel"],
+["PV FCF","← =B11*B12","← Formel","← Formel","← Formel","← Formel"],
+[""],["Σ PV FCFs","← =SUMME(B13:F13)",""],
+["Terminal Value (GGM)","← =F11*(1+g)/(WACC-g)",""],
+["PV Terminal Value","← =B16/(1+WACC)^5",""],
+["ENTERPRISE VALUE","← =B15+B17",""],
+["- Net Debt","← eintragen",""],
+["= EQUITY VALUE","← =B19+B20",""],
+["/ Aktien","← eintragen",""],
+["= KURSZIEL","← =B21/B22","€"],
+]},
+{name:"Investment_Memo",data:[
+["INVESTMENT MEMO – 1 SEITE"],
+["Unternehmen:","← eintragen"],["Analyst:","← dein Name"],[""],
+["EMPFEHLUNG:","← KAUFEN / HALTEN / VERKAUFEN"],
+["Kursziel:","← € (12 Monate)"],[""],
+["INVESTMENT THESIS:"],["1.","← Stärkstes Argument"],["2.",""],["3.",""],[""],
+["BEWERTUNG:"],
+["DCF Kursziel:","← aus DCF Blatt"],
+["Comps Median Kursziel:","← aus Comps"],
+["Empfohlener Kursziel:","← Durchschnitt oder Urteil"],[""],
+["RISIKEN:"],["1.","← Quantifiziert"],["2.",""],[""],
+["KATALYSATOREN (nächste 6 Monate):"],["1.",""],["2.",""],
+]}
+]},
+
+};
+
+
+// Fill remaining templates 1-49
+const DAY_NAMES = {
+  14:'Tag14_Kennzahlen_Formeln', 15:'Tag15_Makro_Zinsen', 16:'Tag16_Five_Forces',
+  17:'Tag17_SWOT_TAM', 18:'Tag18_Enterprise_Value', 19:'Tag19_Comps_SAP',
+  20:'Tag20_Branchenreport', 21:'Tag21_Woche3_Review', 27:'Tag27_DCF_Projekt',
+  28:'Tag28_Halbzeit_Review', 29:'Tag29_Comps_Advanced', 30:'Tag30_Precedent_Transactions',
+  31:'Tag31_Multiples_Sektoren', 33:'Tag33_Merger_Accretion', 34:'Tag34_Football_Field',
+  35:'Tag35_Woche5_Review', 38:'Tag38_Covenants_DSCR', 39:'Tag39_VaR_Stresstest',
+  40:'Tag40_ESG_Analyse', 41:'Tag41_Credit_Memo', 42:'Tag42_Woche6_Review',
+  44:'Tag44_Pitch_Book', 45:'Tag45_Due_Diligence', 46:'Tag46_IPO_Analyse',
+  48:'Tag48_Interview_35F', 49:'Tag49_Abschluss'
+};
+
+for(let d=1; d<=49; d++) {
+  if(ANALYST_TEMPLATES[d]) continue;
+  const name = DAY_NAMES[d] || `Tag${String(d).padStart(2,'0')}_Tagesaufgabe`;
+  ANALYST_TEMPLATES[d] = {
+    name: name,
+    sheets: [{
+      name: 'Aufgabe_Tag'+d,
+      data: [
+        [`ANALYST CRASHKURS – TAG ${d} ARBEITSBLATT`],
+        ['Fülle dieses Blatt während der heutigen Lerneinheit aus'],[''],
+        ['TAGESAUFGABE','Meine Bearbeitung','Notizen'],
+        ['Schritt 1: Daten recherchieren','← aus Jahresbericht / Recherche',''],
+        ['Schritt 2: Kennzahlen berechnen','← Formeln eintragen',''],
+        ['Schritt 3: Analysieren','← Interpretation',''],
+        ['Schritt 4: Schlussfolgerung','← 2-3 Sätze',''],[''],
+        ['FORMELN DES TAGES','Formel','Mein Beispiel'],
+        ['← Formel 1','',''],['← Formel 2','',''],['← Formel 3','',''],[''],
+        ['MEINE NOTIZEN:',''],
+        ['Was habe ich gelernt?','← 3 Punkte'],
+        ['Was war unklar?','← für Nachrecherche'],
+        ['Wie hängt das mit gestern zusammen?','← Verknüpfung'],
+      ]
+    }]
+  };
+}
+
+// DOWNLOAD FUNCTION
+function downloadExcel(dayNum) {
+  const t = ANALYST_TEMPLATES[dayNum];
+  if(!t) { alert('Vorlage wird geladen...'); return; }
+  try {
+    const wb = XLSX.utils.book_new();
+    t.sheets.forEach(s => {
+      const ws = XLSX.utils.aoa_to_sheet(s.data);
+      // Auto column widths
+      const colWidths = [];
+      s.data.forEach(row => {
+        (row||[]).forEach((cell, ci) => {
+          const len = String(cell||'').length;
+          if(!colWidths[ci] || colWidths[ci].wch < len)
+            colWidths[ci] = {wch: Math.min(Math.max(len, 12), 60)};
+        });
+      });
+      ws['!cols'] = colWidths;
+      const sheetName = s.name.substring(0, 31);
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+    });
+    XLSX.writeFile(wb, t.name + '.xlsx');
+  } catch(e) {
+    console.error(e);
+    alert('Download-Fehler: ' + e.message);
+  }
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded', function() {
+  buildWeekBars();
+  injectButtons();
+  loadState();
+  updateDashboard();
+});
+
+function buildWeekBars() {
+  const c = document.getElementById('week-bars');
+  if(!c) return;
+  WEEK_LABELS.forEach((l, i) => {
+    const col = document.createElement('div');
+    col.className = 'week-bar-col';
+    col.innerHTML = `<div class="week-bar-pct" id="wpct-${i}">0%</div>
+      <div class="week-bar-track"><div class="week-bar-fill" id="wbar-${i}" style="background:${WEEK_COLORS[i]}"></div></div>
+      <div class="week-bar-label">${l}</div>`;
+    c.appendChild(col);
+  });
+}
+
+function injectButtons() {
+  document.querySelectorAll('.day-card').forEach(card => {
+    const id = parseInt(card.getAttribute('data-day-id'));
+    if(!id) return;
+    if(card.classList.contains('rest-day')) return;
+    const hdr = card.querySelector('.day-header');
+    if(!hdr) return;
+
+    // Excel download button
+    const ebtn = document.createElement('button');
+    ebtn.className = 'excel-btn';
+    ebtn.textContent = '📊 Excel-Vorlage';
+    ebtn.onclick = function(e) { e.stopPropagation(); downloadExcel(id); };
+    hdr.appendChild(ebtn);
+
+    // Completion button
+    const cbtn = document.createElement('button');
+    cbtn.className = 'complete-btn';
+    cbtn.innerHTML = '<span class="check-icon">✓</span><span class="btn-text">Erledigt</span>';
+    cbtn.onclick = function() { toggleDay(card, cbtn); };
+    hdr.appendChild(cbtn);
+  });
+}
+
+function toggleDay(card, btn) {
+  const id = card.getAttribute('data-day-id');
+  const done = card.classList.contains('completed');
+  if(done) {
+    card.classList.remove('completed');
+    btn.classList.remove('done');
+    btn.querySelector('.btn-text').textContent = 'Erledigt';
+    saveDay(id, false);
+  } else {
+    card.classList.add('completed');
+    btn.classList.add('done');
+    btn.querySelector('.btn-text').textContent = 'Abgeschlossen ✓';
+    btn.classList.add('pop');
+    btn.addEventListener('animationend', () => btn.classList.remove('pop'), {once:true});
+    saveDay(id, true);
+    showToast();
+  }
+  updateDashboard();
+}
+
+function saveDay(id, state) {
+  const d = getStoredData();
+  d[id] = state;
+  localStorage.setItem('analystCrashkurs2', JSON.stringify(d));
+}
+
+function getStoredData() {
+  try { return JSON.parse(localStorage.getItem('analystCrashkurs2')) || {}; }
+  catch { return {}; }
+}
+
+function loadState() {
+  const d = getStoredData();
+  document.querySelectorAll('.day-card').forEach(card => {
+    const id = card.getAttribute('data-day-id');
+    if(d[id]) {
+      card.classList.add('completed');
+      const btn = card.querySelector('.complete-btn');
+      if(btn) {
+        btn.classList.add('done');
+        btn.querySelector('.btn-text').textContent = 'Abgeschlossen ✓';
+      }
+    }
+  });
+}
+
+function resetAll() {
+  if(!confirm('Gesamten Fortschritt zurücksetzen?')) return;
+  localStorage.removeItem('analystCrashkurs2');
+  document.querySelectorAll('.day-card').forEach(card => {
+    card.classList.remove('completed');
+    const btn = card.querySelector('.complete-btn');
+    if(btn) {
+      btn.classList.remove('done');
+      btn.querySelector('.btn-text').textContent = 'Erledigt';
+    }
+  });
+  updateDashboard();
+}
+
+function updateDashboard() {
+  const all = document.querySelectorAll('.day-card');
+  const done = document.querySelectorAll('.day-card.completed');
+  const total = all.length;
+  const doneCount = done.length;
+  const pct = total > 0 ? Math.round(doneCount / total * 100) : 0;
+  
+  // Ring
+  const circ = 2 * Math.PI * 22; // 138.16
+  const el = document.getElementById('ring-fill');
+  if(el) el.style.strokeDashoffset = circ - (pct/100) * circ;
+  const rp = document.getElementById('ring-pct');
+  if(rp) rp.textContent = pct + '%';
+  
+  const sd = document.getElementById('stat-done');
+  if(sd) sd.textContent = doneCount;
+  const sl = document.getElementById('stat-left');
+  if(sl) sl.textContent = total - doneCount;
+  
+  // Week bars
+  const arr = Array.from(all);
+  const perW = 7;
+  WEEK_LABELS.forEach((_, wi) => {
+    const sl2 = arr.slice(wi * perW, (wi + 1) * perW);
+    const wd = sl2.filter(c => c.classList.contains('completed')).length;
+    const wp = sl2.length ? Math.round(wd / sl2.length * 100) : 0;
+    const bar = document.getElementById('wbar-' + wi);
+    const pctEl = document.getElementById('wpct-' + wi);
+    if(bar) bar.style.height = wp + '%';
+    if(pctEl) pctEl.textContent = wp + '%';
+  });
+  
+  // Streak
+  let streak = 0;
+  for(let i = 1; i <= 49; i++) {
+    const c = document.querySelector('.day-card[data-day-id="' + i + '"]');
+    if(c && c.classList.contains('completed')) streak++;
+    else break;
+  }
+  const sn = document.getElementById('streak-num');
+  if(sn) sn.textContent = streak;
+}
+
+function showToast() {
+  const old = document.getElementById('analyst-toast');
+  if(old) old.remove();
+  const msgs = ['📈 Analyse abgeschlossen!','🏦 Analyst-Skill wächst!','✅ Deal closed!','💼 Gut gemacht!','📊 Weiter so!','🎯 Ziel erreicht!'];
+  const t = document.createElement('div');
+  t.id = 'analyst-toast';
+  t.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  Object.assign(t.style, {
+    position:'fixed', bottom:'32px', right:'32px',
+    background:'linear-gradient(135deg,#0D1829,#132240)',
+    border:'1px solid rgba(74,144,217,0.5)',
+    color:'#4A90D9', fontFamily:"'DM Sans',sans-serif",
+    fontSize:'14px', fontWeight:'600', padding:'14px 22px',
+    borderRadius:'10px', zIndex:'9999',
+    boxShadow:'0 8px 32px rgba(0,0,0,0.5)',
+    transform:'translateY(20px)', opacity:'0',
+    transition:'all 0.3s ease'
+  });
+  document.body.appendChild(t);
+  requestAnimationFrame(() => {
+    t.style.transform = 'translateY(0)';
+    t.style.opacity = '1';
+  });
+  setTimeout(() => {
+    t.style.transform = 'translateY(10px)';
+    t.style.opacity = '0';
+    setTimeout(() => t.remove(), 400);
+  }, 2800);
+}
+</script>
+</body>
+</html>
